@@ -1,0 +1,43 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>&copy; {year} Native2Flutter</span>
+        <nav class="footer-links" aria-label="Footer">
+            <a href={`${base}/documentation/`}>Documentation</a>
+            <a href={`${base}/privacy`}>Privacy</a>
+            <a href="https://plugins.jetbrains.com" target="_blank" rel="noreferrer">JetBrains Marketplace</a>
+            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        border-top: 1px solid var(--border);
+        padding: 1.75rem 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+    }
+
+    .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+    }
+
+    .footer-links a:hover {
+        color: var(--text);
+    }
+</style>

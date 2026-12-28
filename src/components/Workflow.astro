@@ -1,0 +1,104 @@
+---
+const steps = [
+    {
+        num: '01',
+        title: 'Analyze',
+        desc: 'Scan your Android project and understand its Kotlin structure.',
+    },
+    {
+        num: '02',
+        title: 'Plan',
+        desc: 'Discover dependencies, relationships and migration complexity.',
+    },
+    {
+        num: '03',
+        title: 'Migrate',
+        desc: 'Generate Dart code for supported structures and review the results.',
+    },
+    {
+        num: '04',
+        title: 'Verify',
+        desc: 'Validate generated files and identify issues before integration.',
+    },
+];
+---
+
+<section id="workflow" class="section">
+    <div class="container">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>Four steps from Kotlin to verified Dart.</h2>
+        <div class="steps-grid">
+            {steps.map((step) => (
+                    <article class="step-card">
+                        <span class="step-num">{step.num}</span>
+                        <h3>{step.title}</h3>
+                        <p>{step.desc}</p>
+                    </article>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .section {
+        padding: 4rem 0;
+    }
+
+    .eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        font-weight: 700;
+        margin: 0 0 0.6rem;
+    }
+
+    h2 {
+        font-size: clamp(1.7rem, 3vw, 2.3rem);
+        letter-spacing: -0.02em;
+        margin: 0 0 2rem;
+    }
+
+    .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+    }
+
+    .step-card {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 1.25rem;
+    }
+
+    .step-num {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+    }
+
+    h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+    }
+
+    @media (max-width: 900px) {
+        .steps-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 560px) {
+        .steps-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

@@ -1,0 +1,72 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const releases = [
+    {
+        version: 'Milestone 6.5 (In progress)',
+        summary: 'Documentation & Onboarding',
+        items: [
+            'Multi-module README aligned to IDE platform 2025.3 and Dart SDK scope.',
+            'User guide covering workflow, manifest integrity, navigation boundaries, and troubleshooting.',
+            'Tool Window empty-state onboarding and SDK_NOT_FOUND alignment with DART_EXECUTABLE.',
+        ],
+    },
+    {
+        version: 'Milestone 6.4',
+        summary: 'Validation Dashboard & Confined Navigation',
+        items: [
+            'Persistent Dart analyze, Structural, and Integrity cards with E/W/I counts and metadata.',
+            'SHA-256 output manifest (.n2f_manifest.json) with EXTERNAL_MODIFICATION and MISSING_GENERATED_FILE checks.',
+            'Aggregated Diagnostics view without double-counting and OutputNavigationResolver guardrails.',
+        ],
+    },
+];
+---
+
+<MainLayout
+        title="Changelog — Native2Flutter"
+        description="Recent milestones and changes in the Native2Flutter IntelliJ and Android Studio plugin."
+>
+    <Navbar />
+    <main class="page">
+        <div class="container narrow">
+            <p class="eyebrow">CHANGELOG</p>
+            <h1>Release &amp; Milestone Notes</h1>
+            <p class="lead">Track recent updates across the multi-module migration engine and Tool Window.</p>
+
+            {releases.map((rel) => (
+                    <section class="release">
+                        <div class="release-head">
+                            <h2>{rel.version}</h2>
+                            <span class="tag">{rel.summary}</span>
+                        </div>
+                        <ul>
+                            {rel.items.map((item) => <li>{item}</li>)}
+                        </ul>
+                    </section>
+            ))}
+
+            <p class="back-link"><a href={`${base}/documentation/`}>Read full documentation &rarr;</a></p>
+        </div>
+    </main>
+    <Footer />
+</MainLayout>
+
+<style>
+    .page { padding: 3.5rem 0 4.5rem; }
+    .narrow { max-width: 780px; }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; margin: 0 0 0.5rem; }
+    h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.025em; margin: 0 0 0.75rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 2rem; }
+    .release { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    .release-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .release-head h2 { margin: 0; font-size: 1.25rem; }
+    .tag { font-size: 0.8rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--accent); font-weight: 600; }
+    ul { margin: 0; padding-left: 1.25rem; color: var(--muted); display: grid; gap: 0.45rem; }
+    .back-link { margin-top: 1.5rem; }
+    .back-link a { color: var(--accent); font-weight: 600; }
+</style>

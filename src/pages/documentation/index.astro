@@ -1,0 +1,287 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const troubleshooting = [
+    {
+        code: 'SDK_NOT_FOUND',
+        meaning: 'The runner could not locate the dart executable.',
+        action: 'Configure native2flutter.dart.path, DART_EXECUTABLE, or DART_SDK, or add dart to PATH.',
+    },
+    {
+        code: 'SKIPPED (Integrity)',
+        meaning: 'No readable .n2f_manifest.json file was found in the output root.',
+        action: 'Run Write files on the output directory to create or update the manifest, then re-run Validate output.',
+    },
+    {
+        code: 'EXTERNAL_MODIFICATION',
+        meaning: 'A tracked file hash differs from the value recorded in the manifest.',
+        action: 'Review the manual edit; reconcile via generation/manifest if intentional, or restore the file.',
+    },
+    {
+        code: 'MISSING_GENERATED_FILE',
+        meaning: 'A file listed in the manifest is missing from disk.',
+        action: 'Inspect the output directory opened by navigation and regenerate missing files with Write files.',
+    },
+    {
+        code: 'TIMEOUT / EXECUTION_ERROR',
+        meaning: 'dart analyze exceeded its time limit or exited with an error.',
+        action: 'Check exitCode, duration, and SDK logs, then re-run Validate output.',
+    },
+];
+---
+
+<MainLayout
+        title="Documentation — Native2Flutter"
+        description="Workflow, output manifest, validation dashboard, confined navigation, and troubleshooting for Native2Flutter."
+>
+    <Navbar />
+    <main class="doc-page">
+        <div class="container doc-layout">
+            <aside class="doc-nav" aria-label="Documentation sections">
+                <p class="doc-nav-title">On this page</p>
+                <a href="#workflow">Workflow</a>
+                <a href="#output-manifest">Output &amp; Manifest</a>
+                <a href="#validation-vs-diagnostics">Validation vs Diagnostics</a>
+                <a href="#navigation">Source Navigation</a>
+                <a href="#troubleshooting">Troubleshooting</a>
+            </aside>
+
+            <article class="doc-content">
+                <p class="eyebrow">DOCUMENTATION</p>
+                <h1>Native2Flutter User Guide</h1>
+                <p class="lead">
+                    Target IDE platform: <strong>2025.3</strong>. A Dart SDK is only required for the static
+                    <code>Dart analyze</code> check; Kotlin analysis, preview, file writing, structural checks,
+                    and integrity verification do not require it.
+                </p>
+
+                <section id="workflow" class="doc-section">
+                    <h2>Workflow</h2>
+                    <ol class="doc-steps">
+                        <li><strong>Analyze project</strong> — Scans the Android Kotlin project and updates diagnostics and dependencies while keeping prior validation cards visible.</li>
+                        <li><strong>Build preview</strong> — Computes planned Dart files and diffs against the target folder.</li>
+                        <li><strong>Write files</strong> — Writes approved files with conflict, backup, and path safety checks, and updates <code>.n2f_manifest.json</code> for managed outputs.</li>
+                        <li><strong>Validate output</strong> — Runs the Validation Dashboard checks against the generated output.</li>
+                    </ol>
+                </section>
+
+                <section id="output-manifest" class="doc-section">
+                    <h2>Output &amp; Manifest</h2>
+                    <ul>
+                        <li><strong>Default destination:</strong> <code>native2flutter-output</code> under the project root (adjustable via output configuration).</li>
+                        <li><strong><code>.n2f_manifest.json</code>:</strong> Stores SHA-256 hashes of managed generated files in the output root, excluding backups (<code>.n2f_backups/</code>) and the manifest itself.</li>
+                        <li><strong>Bootstrap &amp; drift:</strong> Writing or reconciling an existing folder without a manifest can record current state; subsequent manual edits surface as <code>EXTERNAL_MODIFICATION</code>.</li>
+                    </ul>
+                </section>
+
+                <section id="validation-vs-diagnostics" class="doc-section">
+                    <h2>Validation vs Diagnostics</h2>
+                    <p>
+                        The <strong>Validation</strong> tab renders three persistent cards:
+                        <strong>Dart analyze</strong> (SDK path/version, exit code, duration),
+                        <strong>Structural</strong> (expected output structure), and
+                        <strong>Integrity</strong> (manifest hash verification).
+                    </p>
+                    <p>
+                        The <strong>Diagnostics</strong> tab aggregates issues—including validation findings—into a
+                        single filterable list. <strong>Do not add card counts to Diagnostics totals</strong>; they
+                        represent the same underlying issues.
+                    </p>
+                </section>
+
+                <section id="navigation" class="doc-section">
+                    <h2>Source Navigation</h2>
+                    <p>
+                        Selecting an entry in <strong>Diagnostics</strong> and using <strong>Open source</strong>
+                        (or double-clicking) delegates to <code>OutputNavigationResolver</code>:
+                    </p>
+                    <ul>
+                        <li><strong>Existing file:</strong> Opens the file inside its authorized root (output root for <code>VALIDATION</code>, project root for project diagnostics) and jumps to line/column when available.</li>
+                        <li><strong>Directory:</strong> Opens or reveals the directory.</li>
+                        <li><strong>Missing file:</strong> Avoids opening a non-existent editor tab, updates the status bar, and opens/reveals the output root.</li>
+                        <li><strong>Blocked path:</strong> Rejects traversal (<code>..</code>) or out-of-root symlinks and reports the reason in the status bar.</li>
+                    </ul>
+                </section>
+
+                <section id="troubleshooting" class="doc-section">
+                    <h2>Troubleshooting</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Code / Status</th>
+                                <th>Meaning</th>
+                                <th>Recommended action</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {troubleshooting.map((row) => (
+                                    <tr>
+                                        <td><code>{row.code}</code></td>
+                                        <td>{row.meaning}</td>
+                                        <td>{row.action}</td>
+                                    </tr>
+                            ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="back-link">
+                        <a href={`${base}/`}>&larr; Back to overview</a>
+                    </p>
+                </section>
+            </article>
+        </div>
+    </main>
+    <Footer />
+</MainLayout>
+
+<style>
+    .doc-page {
+        padding: 3.5rem 0 4.5rem;
+    }
+
+    .doc-layout {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: start;
+    }
+
+    .doc-nav {
+        position: sticky;
+        top: 5.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .doc-nav-title {
+        margin: 0 0 0.25rem;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        font-weight: 700;
+    }
+
+    .doc-nav a {
+        color: var(--muted);
+    }
+
+    .doc-nav a:hover {
+        color: var(--text);
+    }
+
+    .eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 3.6vw, 2.8rem);
+        letter-spacing: -0.025em;
+        margin: 0 0 0.75rem;
+    }
+
+    .lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+        margin: 0 0 2.25rem;
+    }
+
+    .doc-section {
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+        border-top: 1px solid var(--border);
+    }
+
+    .doc-section h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.4rem;
+    }
+
+    .doc-section p,
+    .doc-section li {
+        color: var(--muted);
+    }
+
+    .doc-section strong,
+    .doc-section code {
+        color: var(--text);
+    }
+
+    .doc-steps,
+    .doc-section ul {
+        padding-left: 1.25rem;
+        display: grid;
+        gap: 0.6rem;
+        margin: 0.5rem 0 0;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        margin-top: 0.75rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    th,
+    td {
+        text-align: left;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+    }
+
+    th {
+        color: var(--text);
+        background: color-mix(in srgb, var(--surface-hover) 60%, transparent);
+        font-weight: 600;
+    }
+
+    td {
+        color: var(--muted);
+    }
+
+    tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .back-link {
+        margin-top: 1.75rem;
+    }
+
+    .back-link a {
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+        .doc-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .doc-nav {
+            position: static;
+        }
+    }
+</style>

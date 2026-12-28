@@ -1,16 +1,251 @@
 ---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Workflow from '../components/Workflow.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+
+const problems = [
+	{
+		title: 'Complex dependencies',
+		desc: 'Libraries, frameworks and integrations tied to the Android ecosystem.',
+	},
+	{
+		title: 'Project architecture',
+		desc: 'Relationships between classes, packages and modules across your app.',
+	},
+	{
+		title: 'Migration risks',
+		desc: 'Unsupported features and semantic differences between Kotlin and Dart.',
+	},
+	{
+		title: 'Code compatibility',
+		desc: 'Not every Kotlin construct has a direct Dart equivalent.',
+	},
+];
+
+const features = [
+	{
+		label: '01 · Intelligence',
+		title: 'Understand your entire project.',
+		description: 'Analyze Kotlin classes, relationships, annotations and dependencies before writing a single line of Dart.',
+	},
+	{
+		label: '02 · Migration quality',
+		title: 'Know what can be migrated.',
+		description: 'Classify code into Automatic, Assisted, Manual and Unsupported categories so effort is predictable.',
+	},
+	{
+		label: '03 · Code generation',
+		title: 'Generate with confidence.',
+		description: 'Preview Dart output, review diffs and protect existing project files with manifest tracking.',
+	},
+	{
+		label: '04 · Validation',
+		title: 'Verify every step.',
+		description: 'Run persistent Dart analyze, Structural and Integrity checks with root-confined diagnostic navigation.',
+	},
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout title="Native2Flutter — Android to Flutter Migration Tool">
+	<Navbar />
+	<main>
+		<Hero />
+
+		<section class="trust-strip" aria-label="Supported technologies">
+			<div class="container trust-inner">
+				<span class="trust-label">BUILT FOR MODERN ANDROID DEVELOPMENT</span>
+				<div class="trust-items">
+					<span>Kotlin</span>
+					<span>Jetpack Compose</span>
+					<span>Flutter</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<p class="eyebrow">THE CHALLENGE</p>
+				<h2>Migrating an app is more than translating code.</h2>
+				<p class="section-lead">A real Android project contains much more than Kotlin files.</p>
+				<div class="grid-4">
+					{problems.map((item) => (
+						<article class="card">
+							<h3>{item.title}</h3>
+							<p>{item.desc}</p>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<Workflow />
+
+		<section id="features" class="section">
+			<div class="container">
+				<p class="eyebrow">FEATURES</p>
+				<h2>Built for predictable migrations.</h2>
+				<div class="grid-2">
+					{features.map((f) => (
+						<FeatureCard label={f.label} title={f.title} description={f.description} />
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<p class="eyebrow">MIGRATION MODES</p>
+				<h2>Your migration. Your strategy.</h2>
+				<p class="section-lead">Choose the approach that fits your project.</p>
+				<div class="grid-2">
+					<article class="card">
+						<h3>Full Flutter Migration</h3>
+						<p>Move towards a Flutter-based application with a structured analysis, preview and validation workflow.</p>
+					</article>
+					<article class="card">
+						<h3>Flutter Add-to-App</h3>
+						<p>Introduce Flutter incrementally into an existing native Android application while protecting existing files.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<div class="privacy-box">
+					<p class="eyebrow">PRIVACY & OPTIONAL AI</p>
+					<h2>Your code stays yours.</h2>
+					<p class="section-lead">
+						Migration analysis works without requiring an external AI service. AI assistance is optional and subject to explicit configuration.
+					</p>
+					<ul class="privacy-list">
+						<li>Offline-first analysis</li>
+						<li>No mandatory AI provider</li>
+						<li>Explicit control over external AI integrations</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<CTA />
+	</main>
+	<Footer />
+</MainLayout>
+
+<style>
+	.trust-strip {
+		border-top: 1px solid var(--border);
+		border-bottom: 1px solid var(--border);
+		padding: 1.5rem 0;
+		background: color-mix(in srgb, var(--surface) 45%, transparent);
+	}
+
+	.trust-inner {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.trust-label {
+		font-size: 0.75rem;
+		letter-spacing: 0.12em;
+		color: var(--muted);
+		font-weight: 700;
+	}
+
+	.trust-items {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		font-weight: 600;
+		color: var(--text);
+	}
+
+	.section {
+		padding: 4rem 0;
+	}
+
+	.eyebrow {
+		font-size: 0.78rem;
+		letter-spacing: 0.12em;
+		color: var(--accent);
+		font-weight: 700;
+		margin: 0 0 0.6rem;
+	}
+
+	h2 {
+		font-size: clamp(1.7rem, 3vw, 2.3rem);
+		letter-spacing: -0.02em;
+		margin: 0 0 0.75rem;
+	}
+
+	.section-lead {
+		color: var(--muted);
+		margin: 0 0 2rem;
+		max-width: 640px;
+	}
+
+	.grid-4 {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.25rem;
+	}
+
+	.grid-2 {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.25rem;
+	}
+
+	.card {
+		border: 1px solid var(--border);
+		background: var(--surface);
+		border-radius: 14px;
+		padding: 1.35rem;
+	}
+
+	.card h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1.08rem;
+	}
+
+	.card p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.94rem;
+	}
+
+	.privacy-box {
+		border: 1px solid var(--border);
+		background: var(--surface);
+		border-radius: 16px;
+		padding: 2.25rem;
+	}
+
+	.privacy-list {
+		margin: 1rem 0 0;
+		padding-left: 1.2rem;
+		color: var(--text);
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	@media (max-width: 900px) {
+		.grid-4 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 640px) {
+		.grid-4,
+		.grid-2 {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

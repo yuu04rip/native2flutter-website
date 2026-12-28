@@ -1,0 +1,205 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">ANDROID &rarr; FLUTTER MIGRATION TOOL</p>
+      <h1>Your Android app. A new Flutter future.</h1>
+      <p class="subtitle">
+        Analyze. Plan. Migrate. Verify. Understand your Kotlin project, discover migration
+        challenges, and move to Flutter with greater control.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href={`${base}/#features`}>Explore Native2Flutter &rarr;</a>
+        <a class="btn-secondary" href={`${base}/documentation/`}>Read documentation</a>
+      </div>
+    </div>
+
+    <div class="hero-card" aria-label="Migration Dashboard preview">
+      <div class="card-top">
+        <span>Native2Flutter &middot; Migration Dashboard</span>
+        <span class="pill">Analysis complete</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <span class="value">&mdash;</span>
+          <span class="label">Automatic</span>
+        </div>
+        <div class="metric">
+          <span class="value">&mdash;</span>
+          <span class="label">Assisted</span>
+        </div>
+        <div class="metric">
+          <span class="value">&mdash;</span>
+          <span class="label">Manual</span>
+        </div>
+      </div>
+
+      <div class="overview">
+        <div class="overview-title">Migration overview</div>
+        <div class="chips">
+          <span>Preview</span>
+          <span>Kotlin analysis</span>
+          <span>Dependency intelligence</span>
+        </div>
+      </div>
+      <p class="placeholder-note">Placeholder preview &mdash; replace with real IDE screenshots.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 4.5rem 0 3.5rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0 0 1rem;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0 0 1.75rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .hero-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 1.25rem;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .pill {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .metric {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem;
+    text-align: center;
+    background: var(--bg);
+  }
+
+  .value {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .overview {
+    border-top: 1px solid var(--border);
+    padding-top: 0.9rem;
+  }
+
+  .overview-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .chips span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .placeholder-note {
+    margin: 0.85rem 0 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

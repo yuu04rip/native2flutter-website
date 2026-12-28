@@ -1,0 +1,64 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const modules = [
+    { name: 'plugin', role: 'Tool Window UI, actions, manifest writer, and OutputNavigationResolver.' },
+    { name: 'migration-engine', role: 'Project analysis, diff previews, diagnostics aggregation, and validators.' },
+    { name: 'migration-model', role: 'Shared domain models for reports, issues, and validation results.' },
+    { name: 'ai-provider', role: 'Optional, explicitly configured AI provider integrations.' },
+];
+---
+
+<MainLayout
+        title="About — Native2Flutter"
+        description="Multi-module architecture and engineering principles behind the Native2Flutter plugin."
+>
+    <Navbar />
+    <main class="page">
+        <div class="container narrow">
+            <p class="eyebrow">ABOUT</p>
+            <h1>Engineering a predictable migration path.</h1>
+            <p class="lead">
+                Native2Flutter is structured as a multi-module Gradle plugin so analysis, code generation,
+                and validation stay testable and decoupled from UI chrome.
+            </p>
+
+            <section class="block">
+                <h2>Repository modules</h2>
+                <div class="module-list">
+                    {modules.map((m) => (
+                            <div class="module-card">
+                                <code>{m.name}/</code>
+                                <p>{m.role}</p>
+                            </div>
+                    ))}
+                </div>
+            </section>
+
+            <p class="back-link">
+                <a href={`${base}/documentation/`}>Documentation</a> &middot; <a href={`${base}/privacy`}>Privacy</a>
+            </p>
+        </div>
+    </main>
+    <Footer />
+</MainLayout>
+
+<style>
+    .page { padding: 3.5rem 0 4.5rem; }
+    .narrow { max-width: 780px; }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; margin: 0 0 0.5rem; }
+    h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.025em; margin: 0 0 0.75rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 2rem; }
+    .block { padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .block h2 { margin: 0 0 1rem; font-size: 1.35rem; }
+    .module-list { display: grid; gap: 0.85rem; }
+    .module-card { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 1.1rem 1.25rem; }
+    .module-card code { font-weight: 700; color: var(--accent); }
+    .module-card p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.94rem; }
+    .back-link { margin-top: 2rem; color: var(--muted); }
+    .back-link a { color: var(--accent); font-weight: 600; }
+</style>

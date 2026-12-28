@@ -1,0 +1,62 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+
+const features = [
+    {
+        label: '01 · Intelligence',
+        title: 'Kotlin & Architecture Analysis',
+        description: 'Inspect classes, relationships, annotations, and module dependencies across your Android project.',
+    },
+    {
+        label: '02 · Migration Quality',
+        title: 'Automatic, Assisted, Manual & Unsupported',
+        description: 'Categorize constructs upfront so teams can plan incremental or full Flutter migrations.',
+    },
+    {
+        label: '03 · Code Generation',
+        title: 'Preview, Diffs & Safe Writing',
+        description: 'Review planned Dart changes before writing to native2flutter-output with backup protection.',
+    },
+    {
+        label: '04 · Validation Dashboard',
+        title: 'Persistent Dart analyze, Structural & Integrity',
+        description: 'Track SDK metadata, exit codes, durations, and SHA-256 manifest drift without double-counting.',
+    },
+];
+---
+
+<MainLayout
+        title="Features — Native2Flutter"
+        description="Detailed capabilities of Native2Flutter for Kotlin analysis, preview generation, manifest integrity, and validation."
+>
+    <Navbar />
+    <main class="page">
+        <div class="container">
+            <p class="eyebrow">FEATURES</p>
+            <h1>Built for controlled Android-to-Flutter migration.</h1>
+            <p class="lead">
+                Every stage is reversible, inspectable, and verified inside IntelliJ IDEA and Android Studio (platform 2025.3).
+            </p>
+            <div class="grid">
+                {features.map((f) => (
+                        <FeatureCard label={f.label} title={f.title} description={f.description} />
+                ))}
+            </div>
+        </div>
+        <CTA />
+    </main>
+    <Footer />
+</MainLayout>
+
+<style>
+    .page { padding-top: 3.5rem; }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; margin: 0 0 0.5rem; }
+    h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.025em; margin: 0 0 0.75rem; max-width: 780px; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 2.25rem; max-width: 660px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>

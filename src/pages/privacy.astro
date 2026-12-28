@@ -1,0 +1,67 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<MainLayout
+        title="Privacy & Optional AI — Native2Flutter"
+        description="Offline-first Kotlin analysis, explicit control over optional AI providers, and local integrity tracking."
+>
+    <Navbar />
+    <main class="page">
+        <div class="container narrow">
+            <p class="eyebrow">PRIVACY &amp; SECURITY</p>
+            <h1>Your code stays yours.</h1>
+            <p class="lead">
+                Native2Flutter is designed around local execution. Project analysis, preview generation,
+                file writing, structural checks, and integrity verification work without requiring an
+                external AI service.
+            </p>
+
+            <section class="block">
+                <h2>Offline-first analysis</h2>
+                <p>
+                    Kotlin project scanning, dependency mapping, migration previews, and output validation run
+                    locally inside your IDE and build environment.
+                </p>
+            </section>
+
+            <section class="block">
+                <h2>Optional AI assistance</h2>
+                <p>
+                    AI integrations are strictly optional and off by default unless explicitly configured. No
+                    source files are sent to third-party endpoints automatically.
+                </p>
+            </section>
+
+            <section class="block">
+                <h2>Output &amp; navigation boundaries</h2>
+                <ul>
+                    <li><code>.n2f_manifest.json</code> tracks SHA-256 hashes of managed output files locally, excluding <code>.n2f_backups/</code> and the manifest itself.</li>
+                    <li><code>OutputNavigationResolver</code> restricts diagnostic navigation to authorized project or output roots, blocking path traversal and out-of-root symlinks.</li>
+                </ul>
+            </section>
+
+            <p class="back-link"><a href={`${base}/`}>&larr; Back to overview</a></p>
+        </div>
+    </main>
+    <Footer />
+</MainLayout>
+
+<style>
+    .page { padding: 3.5rem 0 4.5rem; }
+    .narrow { max-width: 780px; }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; margin: 0 0 0.5rem; }
+    h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.025em; margin: 0 0 0.75rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 2rem; }
+    .block { padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--border); }
+    .block h2 { margin: 0 0 0.6rem; font-size: 1.35rem; }
+    .block p, .block li { color: var(--muted); }
+    .block ul { margin: 0.5rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+    .block code { color: var(--text); }
+    .back-link { margin-top: 2rem; }
+    .back-link a { color: var(--accent); font-weight: 600; }
+</style>

@@ -1,0 +1,65 @@
+---
+---
+
+<div class="theme-toggle" role="group" aria-label="Color theme">
+  <button type="button" data-theme-value="system">System</button>
+  <button type="button" data-theme-value="dark">Dark</button>
+  <button type="button" data-theme-value="light">Light</button>
+</div>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = 'n2f-theme';
+    const buttons = Array.from(document.querySelectorAll('[data-theme-value]'));
+    const root = document.documentElement;
+
+    function applyTheme(mode) {
+      if (mode === 'dark' || mode === 'light') {
+        root.setAttribute('data-theme', mode);
+        localStorage.setItem(STORAGE_KEY, mode);
+      } else {
+        root.removeAttribute('data-theme');
+        localStorage.removeItem(STORAGE_KEY);
+      }
+      buttons.forEach((btn) => {
+        const active = btn.getAttribute('data-theme-value') === mode;
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    applyTheme(saved === 'dark' || saved === 'light' ? saved : 'system');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.getAttribute('data-theme-value') || 'system');
+      });
+    });
+  })();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .theme-toggle button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .theme-toggle button[aria-pressed='true'] {
+    background: var(--surface-hover);
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>

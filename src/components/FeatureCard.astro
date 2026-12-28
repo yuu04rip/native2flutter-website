@@ -1,0 +1,48 @@
+---
+interface Props {
+    label: string;
+    title: string;
+    description: string;
+}
+
+const { label, title, description } = Astro.props;
+---
+
+<article class="feature-card">
+    <span class="feature-label">{label}</span>
+    <h3>{title}</h3>
+    <p>{description}</p>
+</article>
+
+<style>
+    .feature-card {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 1.4rem;
+        transition: border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+        border-color: var(--primary);
+    }
+
+    .feature-label {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 0.65rem;
+    }
+
+    h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.15rem;
+    }
+
+    p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+</style>
