@@ -1,9 +1,10 @@
+
 name: Deploy Native2Flutter Website
 
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 permissions:
