@@ -1,0 +1,691 @@
+---
+interface Props {
+    metrics?: {
+        automatic: number | string;
+        assisted: number | string;
+        manual: number | string;
+    };
+}
+
+const { metrics } = Astro.props;
+
+const displayMetrics = {
+    automatic: metrics?.automatic ?? '—',
+    assisted: metrics?.assisted ?? '—',
+    manual: metrics?.manual ?? '—',
+};
+---
+
+<div class="hero-card" data-hero-preview aria-label="Native2Flutter workflow preview">
+    <div class="card-top">
+        <div class="window-dots" role="group" aria-label="Preview controls">
+            <button
+                    type="button"
+                    class="window-dot dot-reset"
+                    data-window-action="reset"
+                    aria-label="Reset preview"
+                    title="Reset preview"
+            ></button>
+            <button
+                    type="button"
+                    class="window-dot dot-playback"
+                    data-window-action="toggle-playback"
+                    aria-label="Pause automatic preview"
+                    aria-pressed="false"
+                    title="Pause automatic preview"
+            ></button>
+            <button
+                    type="button"
+                    class="window-dot dot-next"
+                    data-window-action="next"
+                    aria-label="Go to next workflow stage"
+                    title="Go to next workflow stage"
+            ></button>
+        </div>
+        <span class="card-title">Native2Flutter &middot; 1.0.0</span>
+        <span class="pill pill-community" data-plan-badge>Community</span>
+    </div>
+
+    <div class="stage-tabs" role="tablist" aria-label="Migration workflow stages">
+        <button
+                type="button" role="tab"
+                id="hero-tab-analyze"
+                aria-selected="true"
+                aria-controls="hero-panel-analyze"
+                data-stage-tab="0"
+                data-plan="Community"
+                data-plan-kind="community"
+        >Analyze</button>
+        <button
+                type="button" role="tab"
+                id="hero-tab-preview"
+                aria-selected="false"
+                aria-controls="hero-panel-preview"
+                tabindex="-1"
+                data-stage-tab="1"
+                data-plan="Community"
+                data-plan-kind="community"
+        >Preview</button>
+        <button
+                type="button" role="tab"
+                id="hero-tab-write"
+                aria-selected="false"
+                aria-controls="hero-panel-write"
+                tabindex="-1"
+                data-stage-tab="2"
+                data-plan="Pro"
+                data-plan-kind="pro"
+        >Write</button>
+        <button
+                type="button" role="tab"
+                id="hero-tab-integrity"
+                aria-selected="false"
+                aria-controls="hero-panel-integrity"
+                tabindex="-1"
+                data-stage-tab="3"
+                data-plan="Pro"
+                data-plan-kind="pro"
+        >Integrity</button>
+    </div>
+
+    <div class="stage-progress" aria-hidden="true">
+        <div class="stage-progress-bar" data-progress-bar></div>
+    </div>
+
+    <div class="stage-panels">
+        <div
+                class="stage-panel is-active"
+                role="tabpanel"
+                id="hero-panel-analyze"
+                aria-labelledby="hero-tab-analyze"
+                data-stage-panel="0"
+        >
+            <div class="metrics">
+                <div class="metric">
+                    <span class="value">{displayMetrics.automatic}</span>
+                    <span class="label">Automatic</span>
+                </div>
+                <div class="metric">
+                    <span class="value">{displayMetrics.assisted}</span>
+                    <span class="label">Assisted</span>
+                </div>
+                <div class="metric">
+                    <span class="value">{displayMetrics.manual}</span>
+                    <span class="label">Manual</span>
+                </div>
+            </div>
+            <div class="overview">
+                <div class="overview-title">Included in local analysis</div>
+                <div class="chips">
+                    <span>Project Analyzer</span>
+                    <span>Dependency Intelligence</span>
+                    <span>Migration Quality</span>
+                    <span>Dashboard &amp; Charts</span>
+                </div>
+            </div>
+        </div>
+
+        <div
+                class="stage-panel"
+                role="tabpanel"
+                id="hero-panel-preview"
+                aria-labelledby="hero-tab-preview"
+                data-stage-panel="1"
+                hidden
+        >
+            <ul class="check-list">
+                <li><span class="row-label">Single-class basic preview &amp; diff</span><span class="row-state">Community</span></li>
+                <li><span class="row-label">Structural validation</span><span class="row-state">Local</span></li>
+                <li><span class="row-label">Safe output inspection</span><span class="row-state">Read-only</span></li>
+                <li><span class="row-label">Assisted / Manual stubs</span><span class="row-state row-muted">Planned 1.1.0</span></li>
+            </ul>
+        </div>
+
+        <div
+                class="stage-panel"
+                role="tabpanel"
+                id="hero-panel-write"
+                aria-labelledby="hero-tab-write"
+                data-stage-panel="2"
+                hidden
+        >
+            <ul class="check-list">
+                <li><span class="row-label">Batch diff &amp; Dart code generation</span><span class="row-state row-pro">Pro</span></li>
+                <li><span class="row-label">Full file writing with backups</span><span class="row-state row-pro">Pro</span></li>
+                <li><span class="row-label">Advanced conflict management</span><span class="row-state row-pro">Pro</span></li>
+                <li><span class="row-label">Zero-file preview guard</span><span class="row-state">Write disabled</span></li>
+            </ul>
+        </div>
+
+        <div
+                class="stage-panel"
+                role="tabpanel"
+                id="hero-panel-integrity"
+                aria-labelledby="hero-tab-integrity"
+                data-stage-panel="3"
+                hidden
+        >
+            <ul class="check-list">
+                <li><span class="row-label">Integrity manifest</span><span class="row-state row-code">.n2f_manifest.json</span></li>
+                <li><span class="row-label">Local Dart diagnostics</span><span class="row-state row-code">dart analyze</span></li>
+                <li><span class="row-label">Code &amp; output transfer</span><span class="row-state">None (local)</span></li>
+                <li><span class="row-label">Advanced validation</span><span class="row-state row-pro">Pro</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <p class="placeholder-note">
+        Interactive workflow preview &mdash; replace with real IDE screenshots from your build.
+    </p>
+    <p class="window-status" data-window-status role="status" aria-live="polite"></p>
+</div>
+
+<script>
+    const CYCLE_MS = 4500;
+
+    function initHeroPreviews() {
+        const roots = document.querySelectorAll<HTMLElement>('[data-hero-preview]');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        roots.forEach((root) => {
+            if (root.dataset.n2fInit === 'true') return;
+            root.dataset.n2fInit = 'true';
+
+            const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-stage-tab]'));
+            const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-stage-panel]'));
+            const badge = root.querySelector<HTMLElement>('[data-plan-badge]');
+            const progressBar = root.querySelector<HTMLElement>('[data-progress-bar]');
+            const windowStatus = root.querySelector<HTMLElement>('[data-window-status]');
+            const resetButton = root.querySelector<HTMLButtonElement>('[data-window-action="reset"]');
+            const playbackButton = root.querySelector<HTMLButtonElement>('[data-window-action="toggle-playback"]');
+            const nextButton = root.querySelector<HTMLButtonElement>('[data-window-action="next"]');
+            if (!tabs.length || !panels.length) return;
+
+            let activeIndex = 0;
+            let timerId: number | undefined;
+            let userPinned = false;
+
+            const announce = (message: string) => {
+                if (windowStatus) windowStatus.textContent = message;
+            };
+
+            const setPlaybackState = (isPaused: boolean) => {
+                if (!playbackButton) return;
+                const label = prefersReducedMotion
+                    ? 'Automatic preview disabled by motion preference'
+                    : isPaused ? 'Resume automatic preview' : 'Pause automatic preview';
+                playbackButton.disabled = prefersReducedMotion;
+                playbackButton.setAttribute('aria-label', label);
+                playbackButton.setAttribute('aria-pressed', String(isPaused));
+                playbackButton.title = label;
+            };
+
+            const restartProgress = (animate: boolean) => {
+                if (!progressBar) return;
+                progressBar.classList.remove('is-running');
+                progressBar.style.transitionDuration = '0ms';
+                progressBar.style.transform = 'scaleX(0)';
+                if (!animate || prefersReducedMotion) return;
+                void progressBar.offsetWidth;
+                progressBar.style.transitionDuration = `${CYCLE_MS}ms`;
+                progressBar.classList.add('is-running');
+                progressBar.style.transform = 'scaleX(1)';
+            };
+
+            const setStage = (index: number, focusTab = false) => {
+                activeIndex = (index + tabs.length) % tabs.length;
+
+                tabs.forEach((tab, i) => {
+                    const isSelected = i === activeIndex;
+                    tab.setAttribute('aria-selected', String(isSelected));
+                    tab.tabIndex = isSelected ? 0 : -1;
+                    if (isSelected && focusTab) tab.focus();
+                });
+
+                panels.forEach((panel, i) => {
+                    const isActive = i === activeIndex;
+                    panel.hidden = !isActive;
+                    panel.classList.toggle('is-active', isActive);
+                });
+
+                const currentTab = tabs[activeIndex];
+                if (badge && currentTab) {
+                    badge.textContent = currentTab.dataset.plan ?? 'Community';
+                    const isPro = currentTab.dataset.planKind === 'pro';
+                    badge.classList.toggle('pill-pro', isPro);
+                    badge.classList.toggle('pill-community', !isPro);
+                }
+            };
+
+            const stopTimer = () => {
+                if (timerId !== undefined) {
+                    window.clearInterval(timerId);
+                    timerId = undefined;
+                }
+                restartProgress(false);
+            };
+
+            const startTimer = () => {
+                stopTimer();
+                if (userPinned || prefersReducedMotion) {
+                    setPlaybackState(true);
+                    return;
+                }
+                setPlaybackState(false);
+                restartProgress(true);
+                timerId = window.setInterval(() => {
+                    setStage(activeIndex + 1);
+                    restartProgress(true);
+                }, CYCLE_MS);
+            };
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => {
+                    userPinned = true;
+                    stopTimer();
+                    setPlaybackState(true);
+                    setStage(index);
+                });
+
+                tab.addEventListener('keydown', (event) => {
+                    if (event.key === 'ArrowRight') {
+                        event.preventDefault(); userPinned = true; stopTimer();
+                        setPlaybackState(true);
+                        setStage(index + 1, true);
+                    } else if (event.key === 'ArrowLeft') {
+                        event.preventDefault(); userPinned = true; stopTimer();
+                        setPlaybackState(true);
+                        setStage(index - 1, true);
+                    } else if (event.key === 'Home') {
+                        event.preventDefault(); userPinned = true; stopTimer();
+                        setPlaybackState(true);
+                        setStage(0, true);
+                    } else if (event.key === 'End') {
+                        event.preventDefault(); userPinned = true; stopTimer();
+                        setPlaybackState(true);
+                        setStage(tabs.length - 1, true);
+                    }
+                });
+            });
+
+            resetButton?.addEventListener('click', () => {
+                userPinned = true;
+                stopTimer();
+                setPlaybackState(true);
+                setStage(0);
+                announce('Preview reset to Analyze.');
+            });
+
+            playbackButton?.addEventListener('click', () => {
+                userPinned = !userPinned;
+                if (userPinned) {
+                    stopTimer();
+                    setPlaybackState(true);
+                    announce('Automatic preview paused.');
+                } else {
+                    startTimer();
+                    announce('Automatic preview resumed.');
+                }
+            });
+
+            nextButton?.addEventListener('click', () => {
+                userPinned = true;
+                stopTimer();
+                setPlaybackState(true);
+                setStage(activeIndex + 1);
+                announce(`Showing ${tabs[activeIndex]?.textContent?.trim() ?? 'next'} stage.`);
+            });
+
+            root.addEventListener('mouseenter', stopTimer);
+            root.addEventListener('mouseleave', () => { if (!userPinned) startTimer(); });
+            root.addEventListener('focusin', stopTimer);
+            root.addEventListener('focusout', (event) => {
+                if (!userPinned && !root.contains(event.relatedTarget as Node | null)) startTimer();
+            });
+
+            setStage(0);
+            startTimer();
+        });
+    }
+
+    initHeroPreviews();
+    document.addEventListener('astro:page-load', initHeroPreviews);
+</script>
+
+<style>
+    .hero-card {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 1.25rem;
+        box-shadow: 0 18px 40px -24px var(--shadow);
+        transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .hero-card:hover {
+        border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+        transform: translateY(-2px);
+        box-shadow: 0 26px 50px -26px var(--shadow);
+    }
+
+    .card-top {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-bottom: 0.9rem;
+    }
+
+    .card-title {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .window-dots { display: inline-flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
+    .window-dot {
+        appearance: none;
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: rgba(25, 31, 40, 0.78);
+        cursor: pointer;
+        transition: filter 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+    }
+    .window-dot::after {
+        font-size: 0.72rem;
+        font-weight: 800;
+        line-height: 1;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+    }
+    .window-dot:hover { filter: brightness(0.94); transform: scale(1.08); }
+    .window-dot:hover::after,
+    .window-dot:focus-visible::after { opacity: 1; }
+    .window-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .window-dot:disabled { cursor: not-allowed; opacity: 0.55; }
+    .dot-reset { background: #ff5f57; }
+    .dot-reset::after { content: '×'; }
+    .dot-playback { background: #febc2e; }
+    .dot-playback::after { content: 'Ⅱ'; }
+    .dot-playback[aria-pressed='true']::after { content: '▶'; font-size: 0.58rem; }
+    .dot-next { background: #28c840; }
+    .dot-next::after { content: '›'; font-size: 0.95rem; }
+
+    .window-status {
+        margin: 0.55rem 0 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+    }
+
+    .window-status:empty { display: none; }
+
+    .window-dot:disabled::after { opacity: 0; }
+
+    .stage-tabs button,
+    .window-dot {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .pill {
+        flex-shrink: 0;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-community {
+        background: color-mix(in srgb, var(--primary) 16%, transparent);
+        color: var(--accent);
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .pill-pro {
+        background: color-mix(in srgb, var(--accent) 22%, transparent);
+        color: var(--accent);
+        border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+        box-shadow: 0 0 10px -2px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .stage-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.35rem;
+        padding: 0.25rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+    }
+
+    .stage-tabs button {
+        position: relative;
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.5rem 0.35rem;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .stage-tabs button:hover {
+        color: inherit;
+        transform: translateY(-1px);
+    }
+
+    .stage-tabs button[aria-selected='true'] {
+        background: linear-gradient(
+                180deg,
+                var(--surface),
+                color-mix(in srgb, var(--surface) 85%, var(--primary) 15%)
+        );
+        color: var(--accent);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16),
+        0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent) inset;
+    }
+
+    .stage-tabs button:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 1px;
+    }
+
+    .stage-progress {
+        height: 2px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--border) 75%, transparent);
+        margin: 0.65rem 0 0.9rem;
+        overflow: hidden;
+    }
+
+    .stage-progress-bar {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 65%, transparent);
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition-property: transform;
+        transition-timing-function: linear;
+    }
+
+    .stage-panels { min-height: 178px; }
+
+    .stage-panel.is-active { animation: panelIn 0.28s ease both; }
+
+    .stage-panel.is-active .metric,
+    .stage-panel.is-active .check-list li,
+    .stage-panel.is-active .chips span {
+        animation: slideIn 0.3s ease both;
+    }
+    .stage-panel.is-active .metric:nth-child(1),
+    .stage-panel.is-active .check-list li:nth-child(1),
+    .stage-panel.is-active .chips span:nth-child(1) { animation-delay: 0.04s; }
+    .stage-panel.is-active .metric:nth-child(2),
+    .stage-panel.is-active .check-list li:nth-child(2),
+    .stage-panel.is-active .chips span:nth-child(2) { animation-delay: 0.08s; }
+    .stage-panel.is-active .metric:nth-child(3),
+    .stage-panel.is-active .check-list li:nth-child(3),
+    .stage-panel.is-active .chips span:nth-child(3) { animation-delay: 0.12s; }
+    .stage-panel.is-active .check-list li:nth-child(4),
+    .stage-panel.is-active .chips span:nth-child(4) { animation-delay: 0.16s; }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .metric {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.8rem 0.5rem;
+        text-align: center;
+        background: var(--bg);
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .metric:hover {
+        border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+        transform: translateY(-1px);
+    }
+
+    .value {
+        display: block;
+        font-size: 1.4rem;
+        font-weight: 700;
+        background: linear-gradient(180deg, inherit, color-mix(in srgb, var(--accent) 60%, inherit));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .label { font-size: 0.78rem; color: var(--muted); }
+
+    .overview {
+        border-top: 1px solid var(--border);
+        padding-top: 0.85rem;
+    }
+
+    .overview-title {
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .chips span {
+        font-size: 0.76rem;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 0.24rem 0.58rem;
+        border-radius: 999px;
+        background: var(--bg);
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chips span:hover {
+        border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+        color: var(--accent);
+    }
+
+    .check-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.48rem;
+    }
+
+    .check-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.72rem;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-size: 0.82rem;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .check-list li:hover {
+        border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+        transform: translateX(2px);
+    }
+
+    .row-label { min-width: 0; }
+
+    .row-state {
+        flex-shrink: 0;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--accent);
+    }
+
+    .row-pro {
+        padding: 0.12rem 0.45rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+
+    .row-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.71rem;
+        color: var(--muted);
+    }
+
+    .row-muted { color: var(--muted); font-weight: 500; }
+
+    .placeholder-note {
+        margin: 0.85rem 0 0;
+        font-size: 0.74rem;
+        color: var(--muted);
+    }
+
+    @keyframes panelIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+        .stage-panels { min-height: 190px; }
+    }
+
+    @media (max-width: 480px) {
+        .stage-tabs button { font-size: 0.74rem; padding: 0.42rem 0.2rem; }
+        .check-list li { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .stage-panel.is-active,
+        .stage-panel.is-active .metric,
+        .stage-panel.is-active .check-list li,
+        .stage-panel.is-active .chips span { animation: none; }
+        .stage-progress { display: none; }
+    }
+</style>

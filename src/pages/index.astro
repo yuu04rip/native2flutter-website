@@ -1,26 +1,29 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import Workflow from '../components/Workflow.astro';
+import Hero from '../components/hero/Hero.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
 
 const problems = [
 	{
+		icon: '◈',
 		title: 'Complex dependencies',
 		desc: 'Libraries, frameworks and integrations tied to the Android ecosystem.',
 	},
 	{
+		icon: '⌘',
 		title: 'Project architecture',
 		desc: 'Relationships between classes, packages and modules across your app.',
 	},
 	{
+		icon: '⚠',
 		title: 'Migration risks',
 		desc: 'Unsupported features and semantic differences between Kotlin and Dart.',
 	},
 	{
+		icon: '⇄',
 		title: 'Code compatibility',
 		desc: 'Not every Kotlin construct has a direct Dart equivalent.',
 	},
@@ -48,6 +51,21 @@ const features = [
 		description: 'Run persistent Dart analyze, Structural and Integrity checks with root-confined diagnostic navigation.',
 	},
 ];
+
+const modes = [
+	{
+		badge: 'Full',
+		title: 'Full Flutter Migration',
+		desc: 'Move towards a Flutter-based application with a structured analysis, preview and validation workflow.',
+		points: ['End-to-end workflow', 'Full project analysis', 'Manifest-tracked output'],
+	},
+	{
+		badge: 'Incremental',
+		title: 'Flutter Add-to-App',
+		desc: 'Introduce Flutter incrementally into an existing native Android application while protecting existing files.',
+		points: ['Non-destructive', 'Existing files protected', 'Gradual adoption'],
+	},
+];
 ---
 
 <MainLayout title="Native2Flutter — Android to Flutter Migration Tool">
@@ -55,39 +73,60 @@ const features = [
 	<main>
 		<Hero />
 
+		<!-- Trust strip -->
 		<section class="trust-strip" aria-label="Supported technologies">
 			<div class="container trust-inner">
-				<span class="trust-label">BUILT FOR MODERN ANDROID DEVELOPMENT</span>
+				<span class="trust-label">
+					<span class="trust-pulse" aria-hidden="true"></span>
+					BUILT FOR MODERN ANDROID DEVELOPMENT
+				</span>
 				<div class="trust-items">
-					<span>Kotlin</span>
-					<span>Jetpack Compose</span>
-					<span>Flutter</span>
+					<span class="trust-chip">Kotlin</span>
+					<span class="trust-chip">Jetpack Compose</span>
+					<span class="trust-chip">Flutter</span>
 				</div>
 			</div>
 		</section>
 
-		<section class="section">
+		<!-- Challenge section -->
+		<section class="section section-problems">
 			<div class="container">
-				<p class="eyebrow">THE CHALLENGE</p>
-				<h2>Migrating an app is more than translating code.</h2>
-				<p class="section-lead">A real Android project contains much more than Kotlin files.</p>
-				<div class="grid-4">
-					{problems.map((item) => (
-						<article class="card">
-							<h3>{item.title}</h3>
-							<p>{item.desc}</p>
+				<header class="section-head">
+					<p class="eyebrow">THE CHALLENGE</p>
+					<h2>
+						Migrating an app is more than&nbsp;
+						<span class="gradient-text">translating code.</span>
+					</h2>
+					<p class="section-lead">
+						A real Android project contains much more than Kotlin files.
+					</p>
+				</header>
+
+				<div class="grid-4 problems-grid">
+					{problems.map((item, i) => (
+						<article class="problem-card" style={`--i:${i}`}>
+							<span class="problem-icon" aria-hidden="true">{item.icon}</span>
+							<div class="problem-body">
+								<h3>{item.title}</h3>
+								<p>{item.desc}</p>
+							</div>
+							<span class="problem-number" aria-hidden="true">0{i + 1}</span>
 						</article>
 					))}
 				</div>
 			</div>
 		</section>
 
-		<Workflow />
-
-		<section id="features" class="section">
+		<!-- Features -->
+		<section id="features" class="section section-features">
 			<div class="container">
-				<p class="eyebrow">FEATURES</p>
-				<h2>Built for predictable migrations.</h2>
+				<header class="section-head">
+					<p class="eyebrow">FEATURES</p>
+					<h2>
+						Built for&nbsp;
+						<span class="gradient-text">predictable migrations.</span>
+					</h2>
+				</header>
 				<div class="grid-2">
 					{features.map((f) => (
 						<FeatureCard label={f.label} title={f.title} description={f.description} />
@@ -96,37 +135,105 @@ const features = [
 			</div>
 		</section>
 
-		<section class="section">
+		<!-- Migration modes -->
+		<section class="section section-modes">
 			<div class="container">
-				<p class="eyebrow">MIGRATION MODES</p>
-				<h2>Your migration. Your strategy.</h2>
-				<p class="section-lead">Choose the approach that fits your project.</p>
-				<div class="grid-2">
-					<article class="card">
-						<h3>Full Flutter Migration</h3>
-						<p>Move towards a Flutter-based application with a structured analysis, preview and validation workflow.</p>
-					</article>
-					<article class="card">
-						<h3>Flutter Add-to-App</h3>
-						<p>Introduce Flutter incrementally into an existing native Android application while protecting existing files.</p>
-					</article>
+				<header class="section-head">
+					<p class="eyebrow">MIGRATION MODES</p>
+					<h2>
+						Your migration.&nbsp;
+						<span class="gradient-text">Your strategy.</span>
+					</h2>
+					<p class="section-lead">
+						Choose the approach that fits your project.
+					</p>
+				</header>
+
+				<div class="grid-2 modes-grid">
+					{modes.map((m) => (
+						<article class="mode-card">
+							<div class="mode-head">
+								<span class="mode-badge">{m.badge}</span>
+								<span class="mode-glow" aria-hidden="true"></span>
+							</div>
+							<h3>{m.title}</h3>
+							<p class="mode-desc">{m.desc}</p>
+							<ul class="mode-points">
+								{m.points.map((p) => (
+									<li>
+										<span class="tick" aria-hidden="true">✓</span>
+										{p}
+									</li>
+								))}
+							</ul>
+						</article>
+					))}
 				</div>
 			</div>
 		</section>
 
-		<section class="section">
+		<!-- Privacy -->
+		<section class="section section-privacy">
 			<div class="container">
 				<div class="privacy-box">
-					<p class="eyebrow">PRIVACY & OPTIONAL AI</p>
-					<h2>Your code stays yours.</h2>
-					<p class="section-lead">
-						Migration analysis works without requiring an external AI service. AI assistance is optional and subject to explicit configuration.
-					</p>
-					<ul class="privacy-list">
-						<li>Offline-first analysis</li>
-						<li>No mandatory AI provider</li>
-						<li>Explicit control over external AI integrations</li>
-					</ul>
+					<div class="privacy-copy">
+						<p class="eyebrow">PRIVACY &amp; OPTIONAL AI</p>
+						<h2>
+							Your code&nbsp;
+							<span class="gradient-text">stays yours.</span>
+						</h2>
+						<p class="section-lead">
+							Migration analysis works without requiring an external AI service.
+							AI assistance is optional and subject to explicit configuration.
+						</p>
+						<ul class="privacy-list">
+							<li>
+								<span class="privacy-icon" aria-hidden="true">●</span>
+								Offline-first analysis
+							</li>
+							<li>
+								<span class="privacy-icon" aria-hidden="true">●</span>
+								No mandatory AI provider
+							</li>
+							<li>
+								<span class="privacy-icon" aria-hidden="true">●</span>
+								Explicit control over external AI integrations
+							</li>
+						</ul>
+					</div>
+
+					<div class="privacy-visual" aria-hidden="true">
+						<div class="shield">
+							<div class="shield-halo"></div>
+
+							<svg class="shield-rings" viewBox="0 0 200 200" fill="none">
+								<circle class="ring ring-1" cx="100" cy="100" r="92" />
+								<circle class="ring ring-2" cx="100" cy="100" r="76" />
+								<circle class="ring ring-3" cx="100" cy="100" r="60" />
+
+								<g class="ring-ticks">
+									<circle cx="100" cy="8"  r="2.5" />
+									<circle cx="192" cy="100" r="2.5" />
+									<circle cx="100" cy="192" r="2.5" />
+									<circle cx="8"  cy="100" r="2.5" />
+								</g>
+							</svg>
+
+							<span class="orbit orbit-1"><span class="particle"></span></span>
+							<span class="orbit orbit-2"><span class="particle particle-accent"></span></span>
+
+							<div class="shield-core">
+								<div class="core-pulse"></div>
+								<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<rect class="lock-body" x="5" y="11" width="14" height="10" rx="2" />
+									<path class="lock-shackle" d="M8 11V7a4 4 0 0 1 8 0v4" />
+									<circle class="lock-keyhole" cx="12" cy="16" r="1.4" fill="currentColor" stroke="none" />
+								</svg>
+							</div>
+
+							<div class="scan-line"></div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -137,6 +244,7 @@ const features = [
 </MainLayout>
 
 <style>
+	/* ---------- Trust strip ---------- */
 	.trust-strip {
 		border-top: 1px solid var(--border);
 		border-bottom: 1px solid var(--border);
@@ -153,48 +261,98 @@ const features = [
 	}
 
 	.trust-label {
-		font-size: 0.75rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-size: 0.72rem;
 		letter-spacing: 0.12em;
 		color: var(--muted);
 		font-weight: 700;
+	}
+
+	.trust-pulse {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--accent);
 	}
 
 	.trust-items {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1.5rem;
-		font-weight: 600;
-		color: var(--text);
+		gap: 0.6rem;
 	}
 
+	.trust-chip {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--text);
+		padding: 0.35rem 0.85rem;
+		border-radius: 999px;
+		border: 1px solid var(--border);
+		background: var(--bg);
+		transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+	}
+
+	.trust-chip:hover {
+		border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+		color: var(--accent);
+		transform: translateY(-1px);
+	}
+
+	/* ---------- Section scaffolding ---------- */
 	.section {
-		padding: 4rem 0;
+		padding: 4.5rem 0;
+		position: relative;
+	}
+
+	.section-head {
+		max-width: 720px;
+		margin-bottom: 2.5rem;
 	}
 
 	.eyebrow {
-		font-size: 0.78rem;
-		letter-spacing: 0.12em;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.74rem;
+		letter-spacing: 0.14em;
 		color: var(--accent);
 		font-weight: 700;
-		margin: 0 0 0.6rem;
+		margin: 0 0 0.9rem;
+		padding: 0.3rem 0.7rem;
+		border-radius: 999px;
+		border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+		background: color-mix(in srgb, var(--accent) 8%, transparent);
 	}
 
 	h2 {
-		font-size: clamp(1.7rem, 3vw, 2.3rem);
+		font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+		line-height: 1.12;
 		letter-spacing: -0.02em;
-		margin: 0 0 0.75rem;
+		margin: 0 0 0.85rem;
+	}
+
+	.gradient-text {
+		background: linear-gradient(110deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+		background-size: 200% auto;
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		color: transparent;
 	}
 
 	.section-lead {
 		color: var(--muted);
-		margin: 0 0 2rem;
+		margin: 0;
 		max-width: 640px;
+		font-size: 1.02rem;
 	}
 
 	.grid-4 {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		gap: 1.25rem;
+		gap: 1.1rem;
 	}
 
 	.grid-2 {
@@ -203,49 +361,417 @@ const features = [
 		gap: 1.25rem;
 	}
 
-	.card {
+	/* ---------- Problem cards ---------- */
+	.problems-grid {
+		position: relative;
+	}
+
+	.problem-card {
+		--i: 0;
+		position: relative;
 		border: 1px solid var(--border);
-		background: var(--surface);
+		background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 94%, var(--primary) 6%), var(--surface));
 		border-radius: 14px;
-		padding: 1.35rem;
+		padding: 1.35rem 1.25rem 1.4rem;
+		overflow: hidden;
+		box-shadow: 0 12px 30px -26px var(--shadow);
+		transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.3s ease;
 	}
 
-	.card h3 {
-		margin: 0 0 0.5rem;
-		font-size: 1.08rem;
+	.problem-card::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(
+			circle at 20% 0%,
+			color-mix(in srgb, var(--primary) 14%, transparent),
+			transparent 60%
+		);
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		pointer-events: none;
 	}
 
-	.card p {
+	.problem-card:hover {
+		border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+		transform: translateY(-3px);
+		box-shadow: 0 18px 34px -22px var(--shadow);
+	}
+
+	.problem-card:hover::before { opacity: 1; }
+
+	.problem-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		border-radius: 10px;
+		font-size: 1.05rem;
+		font-weight: 700;
+		color: var(--accent);
+		background: color-mix(in srgb, var(--primary) 14%, transparent);
+		border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+		margin-bottom: 0.85rem;
+		transition: transform 0.3s ease, background-color 0.3s ease;
+	}
+
+	.problem-card:hover .problem-icon {
+		transform: rotate(-6deg) scale(1.06);
+		background: color-mix(in srgb, var(--primary) 22%, transparent);
+	}
+
+	.problem-body h3 {
+		margin: 0 0 0.4rem;
+		font-size: 1.02rem;
+	}
+
+	.problem-body p {
 		margin: 0;
 		color: var(--muted);
-		font-size: 0.94rem;
+		font-size: 0.9rem;
+		line-height: 1.5;
 	}
 
-	.privacy-box {
-		border: 1px solid var(--border);
-		background: var(--surface);
-		border-radius: 16px;
-		padding: 2.25rem;
+	.problem-number {
+		position: absolute;
+		top: 0.9rem;
+		right: 1rem;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		color: color-mix(in srgb, var(--muted) 55%, transparent);
+		font-variant-numeric: tabular-nums;
+		transition: color 0.25s ease;
 	}
+
+	.problem-card:hover .problem-number {
+		color: var(--accent);
+	}
+
+	/* ---------- Migration modes ---------- */
+	.mode-card {
+		position: relative;
+		border: 1px solid var(--border);
+		background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 94%, var(--primary) 6%), var(--surface));
+		border-radius: 16px;
+		padding: 1.6rem 1.5rem;
+		overflow: hidden;
+		box-shadow: 0 12px 30px -26px var(--shadow);
+		transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.3s ease;
+	}
+
+	.mode-card:hover {
+		border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+		transform: translateY(-3px);
+		box-shadow: 0 22px 40px -26px var(--shadow);
+	}
+
+	.mode-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 1rem;
+	}
+
+	.mode-badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.28rem 0.7rem;
+		border-radius: 999px;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--accent);
+		background: color-mix(in srgb, var(--accent) 14%, transparent);
+		border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+	}
+
+	.mode-glow {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--primary);
+		box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+	}
+
+	.mode-card h3 {
+		margin: 0 0 0.55rem;
+		font-size: 1.15rem;
+	}
+
+	.mode-desc {
+		margin: 0 0 1.1rem;
+		color: var(--muted);
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+
+	.mode-points {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.45rem;
+		border-top: 1px solid var(--border);
+		padding-top: 0.95rem;
+	}
+
+	.mode-points li {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-size: 0.88rem;
+		color: var(--text);
+	}
+
+	.tick {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		font-size: 0.65rem;
+		font-weight: 700;
+		background: color-mix(in srgb, var(--accent) 20%, transparent);
+		color: var(--accent);
+		flex-shrink: 0;
+	}
+
+	/* ---------- Privacy ---------- */
+	.privacy-box {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr;
+		gap: 2.5rem;
+		align-items: center;
+		border: 1px solid var(--border);
+		background:
+			radial-gradient(
+				circle at 90% 20%,
+				color-mix(in srgb, var(--primary) 12%, transparent),
+				transparent 55%
+			),
+			var(--surface);
+		border-radius: 18px;
+		padding: 2.5rem;
+		box-shadow: 0 24px 48px -36px var(--shadow);
+		overflow: hidden;
+		position: relative;
+	}
+
+	.privacy-copy .eyebrow { margin-bottom: 0.9rem; }
 
 	.privacy-list {
-		margin: 1rem 0 0;
-		padding-left: 1.2rem;
-		color: var(--text);
+		list-style: none;
+		margin: 1.25rem 0 0;
+		padding: 0;
 		display: grid;
-		gap: 0.4rem;
+		gap: 0.55rem;
+	}
+
+	.privacy-list li {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-size: 0.94rem;
+		color: var(--text);
+	}
+
+	.privacy-icon {
+		font-size: 0.55rem;
+		color: var(--accent);
+		line-height: 1;
+	}
+
+	.privacy-visual {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		perspective: 800px;
+	}
+
+	/* ---------- Shield (solo layout; animazioni in global) ---------- */
+	.shield {
+		position: relative;
+		width: 220px;
+		height: 220px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transform-style: preserve-3d;
+	}
+
+	.shield-halo {
+		position: absolute;
+		inset: -30px;
+		border-radius: 50%;
+		background: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--primary) 26%, transparent) 0%,
+			transparent 65%
+		);
+		filter: blur(18px);
+		opacity: 0.9;
+		pointer-events: none;
+	}
+
+	.shield-rings {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	.ring {
+		fill: none;
+		stroke-width: 1;
+		transform-origin: 100px 100px;
+	}
+
+	.ring-1 {
+		stroke: color-mix(in srgb, var(--primary) 40%, transparent);
+		stroke-dasharray: 6 10;
+	}
+
+	.ring-2 {
+		stroke: color-mix(in srgb, var(--accent) 50%, transparent);
+		stroke-dasharray: 4 14;
+	}
+
+	.ring-3 {
+		stroke: color-mix(in srgb, var(--primary) 30%, transparent);
+	}
+
+	.ring-ticks circle {
+		fill: color-mix(in srgb, var(--accent) 70%, transparent);
+		transform-origin: 100px 100px;
+	}
+
+	.orbit {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		pointer-events: none;
+	}
+
+	/* posizione di partenza "bella" anche senza animazione */
+	.orbit-1 { transform: rotate(35deg); }
+	.orbit-2 { transform: rotate(-55deg); }
+
+	.particle {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		width: 7px;
+		height: 7px;
+		margin-top: -3.5px;
+		margin-left: -3.5px;
+		border-radius: 50%;
+		background: var(--primary);
+		box-shadow: 0 0 12px 2px color-mix(in srgb, var(--primary) 75%, transparent);
+	}
+
+	.particle-accent {
+		left: auto;
+		right: 0;
+		background: var(--accent);
+		box-shadow: 0 0 12px 2px color-mix(in srgb, var(--accent) 75%, transparent);
+		width: 5px;
+		height: 5px;
+		margin-top: -2.5px;
+		margin-right: -2.5px;
+	}
+
+	.shield-core {
+		position: relative;
+		width: 96px;
+		height: 96px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--accent);
+		background: radial-gradient(
+			circle at 35% 30%,
+			color-mix(in srgb, var(--primary) 40%, var(--surface)) 0%,
+			var(--surface) 75%
+		);
+		border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+		box-shadow:
+			0 0 40px -8px color-mix(in srgb, var(--primary) 70%, transparent),
+			inset 0 0 24px -12px color-mix(in srgb, var(--accent) 65%, transparent);
+		z-index: 2;
+	}
+
+	.core-pulse {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
+		opacity: 0; /* visibile solo quando animata */
+	}
+
+	.lock {
+		width: 42px;
+		height: 42px;
+		position: relative;
+		z-index: 1;
+		filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+	}
+
+	.lock-shackle {
+		transform-origin: 12px 11px;
+		transform-box: fill-box;
+	}
+
+	.scan-line {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 140px;
+		height: 2px;
+		transform: translate(-50%, -50%);
+		background: linear-gradient(
+			90deg,
+			transparent,
+			color-mix(in srgb, var(--accent) 80%, transparent),
+			transparent
+		);
+		filter: blur(0.5px);
+		opacity: 0;
+		pointer-events: none;
+		z-index: 3;
+	}
+
+	@media (max-width: 960px) {
+		.shield { width: 170px; height: 170px; }
+		.shield-core { width: 76px; height: 76px; }
+		.lock { width: 32px; height: 32px; }
+	}
+
+	/* ---------- Responsive ---------- */
+	@media (max-width: 960px) {
+		.privacy-box {
+			grid-template-columns: 1fr;
+			padding: 2rem;
+		}
+		.privacy-visual { order: -1; }
+		.shield { width: 170px; height: 170px; }
+		.shield-core { width: 76px; height: 76px; }
+		.lock { width: 32px; height: 32px; }
 	}
 
 	@media (max-width: 900px) {
-		.grid-4 {
-			grid-template-columns: repeat(2, 1fr);
-		}
+		.section { padding: 3.5rem 0; }
+		.grid-4 { grid-template-columns: repeat(2, 1fr); }
 	}
 
 	@media (max-width: 640px) {
 		.grid-4,
-		.grid-2 {
-			grid-template-columns: 1fr;
-		}
+		.grid-2 { grid-template-columns: 1fr; }
+		.trust-inner { flex-direction: column; align-items: flex-start; }
 	}
 </style>

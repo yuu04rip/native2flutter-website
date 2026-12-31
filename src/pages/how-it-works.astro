@@ -1,0 +1,35 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Workflow from '../components/Workflow.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<MainLayout
+        title="How it works — Native2Flutter"
+        description="Explore the four stages of Native2Flutter's Android-to-Flutter migration workflow: analyze, plan, migrate, and verify."
+>
+    <Navbar />
+    <main class="page">
+        <header class="page-intro container">
+            <p class="eyebrow">THE WORKFLOW</p>
+            <h1>From Kotlin to verified Flutter, step by step.</h1>
+            <p class="lead">
+                Follow a clear migration process that helps you understand your Android project,
+                plan the work, review generated Dart, and validate the results.
+            </p>
+        </header>
+        <Workflow />
+        <CTA />
+    </main>
+    <Footer />
+</MainLayout>
+
+<style>
+    .page { padding-top: 3.5rem; }
+    .page-intro { margin-bottom: -2rem; }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; margin: 0 0 0.5rem; }
+    h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.025em; margin: 0 0 0.75rem; max-width: 780px; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin: 0; max-width: 660px; }
+</style>

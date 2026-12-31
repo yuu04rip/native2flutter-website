@@ -1,0 +1,66 @@
+---
+import HeroScreenshot from './HeroScreenshot.astro';
+import HeroPreview from './HeroPreview.astro';
+
+interface Props {
+    screenshotSrc?: string;
+    screenshotAlt?: string;
+    screenshotCaption?: string;
+    metrics?: {
+        automatic: number | string;
+        assisted: number | string;
+        manual: number | string;
+    };
+}
+
+const { screenshotSrc, screenshotAlt, screenshotCaption, metrics } = Astro.props;
+---
+
+<div class="hero-visual">
+    <div class="hero-glow" aria-hidden="true"></div>
+    {screenshotSrc ? (
+            <HeroScreenshot src={screenshotSrc} alt={screenshotAlt} caption={screenshotCaption} />
+    ) : (
+            <HeroPreview metrics={metrics} />
+    )}
+</div>
+
+<style>
+    .hero-visual {
+        position: relative;
+        animation: heroFadeUp 0.65s ease 0.08s both;
+    }
+
+    .hero-glow {
+        position: absolute;
+        inset: -20px;
+        border-radius: 26px;
+        background: radial-gradient(
+                circle at 65% 25%,
+                color-mix(in srgb, var(--primary) 25%, transparent),
+                transparent 68%
+        );
+        filter: blur(24px);
+        pointer-events: none;
+        z-index: 0;
+        animation: pulseGlow 4s ease-in-out infinite;
+  }
+
+  :global(html[data-theme="light"]) .hero-glow {
+      opacity: 0.6;
+  }
+
+    @keyframes heroFadeUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+        0%, 100% { opacity: 0.7; }
+        50%      { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-visual, .hero-glow { animation: none; }
+    }
+</style>

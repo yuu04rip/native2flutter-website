@@ -1,0 +1,97 @@
+---
+interface Props {
+    src: string;
+    alt?: string;
+    caption?: string;
+}
+
+const {
+    src,
+    alt = 'Native2Flutter inside IntelliJ IDEA showing analysis and migration preview',
+    caption = 'Captured on IntelliJ IDEA — real project output',
+} = Astro.props;
+---
+
+<figure class="hero-card hero-screenshot">
+    <div class="card-top">
+        <div class="window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </div>
+        <span class="card-title">Native2Flutter &middot; 1.0.0</span>
+        <span class="pill pill-community">IDE capture</span>
+    </div>
+    <img class="screenshot-img" src={src} alt={alt} loading="eager" />
+    <figcaption class="placeholder-note">{caption}</figcaption>
+</figure>
+
+<style>
+    .hero-card {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 1.25rem;
+        box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.35);
+        transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .hero-card:hover {
+        border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+        transform: translateY(-2px);
+        box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-top {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-bottom: 0.9rem;
+    }
+
+    .card-title {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .window-dots { display: inline-flex; gap: 5px; flex-shrink: 0; }
+    .window-dots span {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: color-mix(in srgb, var(--muted) 40%, transparent);
+    }
+
+    .pill {
+        flex-shrink: 0;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    .pill-community {
+        background: color-mix(in srgb, var(--primary) 16%, transparent);
+        color: var(--accent);
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .screenshot-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+    }
+
+    .placeholder-note {
+        margin: 0.85rem 0 0;
+        font-size: 0.74rem;
+        color: var(--muted);
+    }
+</style>
