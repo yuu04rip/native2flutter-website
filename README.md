@@ -1,43 +1,72 @@
-# Astro Starter Kit: Minimal
+# Native2Flutter Website
+
+The official website for Native2Flutter, an IntelliJ plugin that helps developers inspect Android Kotlin projects and plan their migration to Flutter. The site covers the plugin's features, Community and Pro plans, workflow, documentation, release notes, privacy notice, and frequently asked questions.
+
+**Live site:** [yuu04rip.github.io/native2flutter-website](https://yuu04rip.github.io/native2flutter-website/)
+
+## Pages
+
+Astro generates the routes from `src/pages/`:
+
+- `/` — product overview
+- `/features/` — capabilities and plugin screenshot preview
+- `/how-it-works/` — migration workflow
+- `/pricing/` — plan comparison and licensing details
+- `/documentation/` — quick start, feature matrix, limitations, and troubleshooting
+- `/faq/` — frequently asked questions
+- `/changelog/` — release notes
+- `/privacy/` — website privacy notice
+- `/about/` — about Native2Flutter
+
+The deployed site uses the `/native2flutter-website` base path, configured in `astro.config.mjs`. Keep internal links and asset URLs compatible with this base path.
+
+## Requirements
+
+- Node.js `>=22.23.4` (see `package.json`)
+- npm
+
+## Development
+
+Install dependencies from the repository root:
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Start the local development server in the background:
 
-## 🚀 Project Structure
+```sh
+npm run astro -- dev --background
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+The site is served at `http://localhost:4321/native2flutter-website/`. Manage the background server with:
+
+```sh
+npm run astro -- dev status
+npm run astro -- dev logs
+npm run astro -- dev stop
+```
+
+## Build and preview
+
+```sh
+npm run build
+npm run preview
+```
+
+The production site is generated in `dist/`; `npm run preview` serves that build locally.
+
+## Repository structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/  Reusable page sections, navigation, and plugin preview
+├── layouts/     Shared page layout
+├── pages/       Astro routes
+└── styles/      Global styles and theme tokens
+public/          Static assets, including plugin screenshots
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The website is built with Astro and uses no UI framework dependency. Official plugin documents, including the user guide, changelog, privacy notice, EULA, license, and third-party notices, are linked from the documentation page and hosted in the [Native2Flutter repository](https://github.com/yuu04rip/Native2Flutter).
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+For Astro reference material, see the [Astro documentation](https://docs.astro.build).

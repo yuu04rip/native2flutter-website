@@ -16,59 +16,74 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const defaultScreenshots: PreviewScreenshot[] = [
     {
         src: `${base}/screenshots/01-dashboard.png`,
-        alt: 'Native2Flutter migration dashboard and charts after analyzing 01-kotlin-baseline in IntelliJ IDEA',
-        title: 'Migration Dashboard & Charts',
-        caption: 'Local project scan with Automatic, Assisted, and Manual classification on a verified Kotlin baseline.',
+        alt: 'Native2Flutter 1.0.0 Dashboard on 01-kotlin-baseline showing 3 Kotlin classes (1 Automatic, 0 Assisted, 2 Manual), donut chart, Dart code preview, and Diagnostics summary',
+        title: 'Dashboard & Code Preview',
+        caption: '01-kotlin-baseline scan complete: 3 classes classified (1 Automatic, 0 Assisted, 2 Manual), live donut chart, Dart preview, and Diagnostics summary (E:0 W:3 I:1).',
         plan: 'Community',
     },
     {
-        src: `${base}/screenshots/02-dependencies-quality.png`,
-        alt: 'Native2Flutter Dependency Intelligence and Migration Quality view',
-        title: 'Dependency Intelligence & Quality',
-        caption: 'Local dependency inventory and migration quality diagnostics without uploading project files.',
+        src: `${base}/screenshots/02-dependencies.png`,
+        alt: 'Native2Flutter Dependency Intelligence showing AndroidX ViewModel and Kotlin Coroutines and Flow mappings',
+        title: 'Dependency Intelligence',
+        caption: 'Local inventory of Android/Jetpack and Kotlin dependencies with Flutter migration guidance (Riverpod or Bloc, Future/Stream).',
         plan: 'Community',
     },
     {
-        src: `${base}/screenshots/03-preview-diff.png`,
-        alt: 'Native2Flutter single-class preview and diff view',
-        title: 'Preview & Diff',
-        caption: 'Single-class preview and read-only diff inspection before writing any generated files.',
+        src: `${base}/screenshots/03-dependency-network.png`,
+        alt: 'Native2Flutter Class and dependency network graph showing 5 nodes across classes and dependencies',
+        title: 'Dependency Network Graph',
+        caption: 'Interactive 5-node relationship map linking UserProfile, UserRepo, UserViewModel, and detected libraries with cycle highlighting.',
         plan: 'Community',
     },
     {
-        src: `${base}/screenshots/04-write-output.png`,
-        alt: 'Native2Flutter Pro generated Dart output and file writing view',
-        title: 'Generated Dart Output & Write',
-        caption: 'Pro batch generation and safe file writing with backups into your chosen output directory.',
+        src: `${base}/screenshots/04-kotlin-to-dart.png`,
+        alt: 'Side-by-side comparison of Kotlin UserProfile.kt data class and generated Flutter user_profile.dart file written inside native2flutter-output',
+        title: 'Kotlin → Dart Output',
+        caption: 'Generated user_profile.dart written to native2flutter-output/lib/generated/models/ alongside the original Kotlin UserProfile data class.',
         plan: 'Pro',
     },
     {
-        src: `${base}/screenshots/05-integrity-dart-analyze.png`,
-        alt: 'Native2Flutter Pro Integrity manifest and local dart analyze results',
-        title: 'Integrity & dart analyze',
-        caption: 'Pro integrity manifest (.n2f_manifest.json) verification alongside local dart analyze diagnostics.',
-        plan: 'Pro',
+        src: `${base}/screenshots/05-diagnostics-issues.png`,
+        alt: 'Native2Flutter issue distribution bar showing 0 errors, 3 actionable warnings, and 1 info item with top classes by migration issues',
+        title: 'Issue Distribution',
+        caption: 'Breakdown of diagnostics totals (0 errors, 3 actionable warnings, 1 info) ranked by the classes with the most migration findings.',
+        plan: 'Community',
+    },
+    {
+        src: `${base}/screenshots/06-plan-community.png`,
+        alt: 'Native2Flutter License and Account panel showing Plan: Community active offline, enabled vs Pro-locked features, and PasswordSafe token storage notice',
+        title: 'Plan & Local Licensing',
+        caption: 'Community works offline with no license key. Pro tokens are stored locally in the IDE PasswordSafe—never inside project files.',
+        plan: 'Community',
     },
 ];
 
-const { screenshots = defaultScreenshots } = Astro.props;
-const initial = screenshots[0];
+const { screenshots } = Astro.props;
+const items = screenshots && screenshots.length > 0 ? screenshots : defaultScreenshots;
+const initial = items[0];
 ---
 
 <section id="inside-the-ide" class="plugin-preview" aria-labelledby="plugin-preview-title">
     <div class="preview-intro">
-        <p class="eyebrow">INSIDE THE IDE</p>
-        <h2 id="plugin-preview-title">A clearer view of your migration.</h2>
-        <p>Explore analysis results, migration readiness, previews, and validation directly inside IntelliJ IDEA and Android Studio.</p>
+        <div class="preview-copy">
+            <p class="eyebrow">INSIDE THE IDE</p>
+            <h2 id="plugin-preview-title">See Native2Flutter at work.</h2>
+            <p>Explore real captures from a local analysis of <code>01-kotlin-baseline</code>. Choose a screen to inspect the dashboard, dependency map, generated output, diagnostics, and license panel.</p>
+        </div>
+        <div class="preview-facts" role="group" aria-label="Preview details">
+            <div class="preview-fact"><strong>{String(items.length).padStart(2, '0')}</strong><span>real screenshots</span></div>
+            <div class="preview-fact"><strong>1.0.0</strong><span>plugin release</span></div>
+            <div class="preview-fact"><strong>Local</strong><span>IDE analysis</span></div>
+        </div>
     </div>
 
-    {screenshots.length > 0 && initial && (
+    {initial && (
             <div class="preview-frame" data-shot-gallery>
                 <div class="viewer-card">
                     <div class="window-bar">
                         <div class="bar-left">
                             <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="window-title" data-stage-title>
+                            <span class="window-title" data-stage-title aria-live="polite" aria-atomic="true">
                             {initial.title ?? 'Native2Flutter · IDE capture'}
                         </span>
                         </div>
@@ -84,11 +99,11 @@ const initial = screenshots[0];
                         >
                             {initial.plan ?? ''}
                         </span>
-                            <span class="shot-counter" data-counter hidden={screenshots.length < 2}>
-                            1 / {screenshots.length}
+                            <span class="shot-counter" data-counter aria-live="polite" aria-atomic="true" hidden={items.length < 2}>
+                            1 / {items.length}
                         </span>
                             <div class="viewer-controls">
-                                {screenshots.length > 1 && (
+                                {items.length > 1 && (
                                         <>
                                             <button
                                                     type="button"
@@ -130,8 +145,12 @@ const initial = screenshots[0];
                     </div>
 
                     <div class="stage-viewport">
-                        {screenshots.map((shot, index) => (
+                        {items.map((shot, index) => (
                                 <figure
+                                        id={`preview-panel-${index + 1}`}
+                                        role="tabpanel"
+                                        aria-labelledby={`preview-tab-${index + 1}`}
+                                        tabindex="0"
                                         class:list={['stage-slide', { 'is-active': index === 0 }]}
                                         data-slide={index}
                                         data-title={shot.title ?? 'Native2Flutter · IDE capture'}
@@ -150,6 +169,7 @@ const initial = screenshots[0];
                                                 alt={shot.alt}
                                                 loading={index === 0 ? 'eager' : 'lazy'}
                                                 decoding="async"
+                                                draggable="false"
                                         />
                                     </button>
                                 </figure>
@@ -164,19 +184,21 @@ const initial = screenshots[0];
                     </div>
                 </div>
 
-                {screenshots.length > 1 && (
+                {items.length > 1 && (
                         <div class="thumb-strip" role="tablist" aria-label="Choose IDE screenshot">
-                            {screenshots.map((shot, index) => (
+                            {items.map((shot, index) => (
                                     <button
                                             type="button"
+                                            id={`preview-tab-${index + 1}`}
                                             role="tab"
+                                            aria-controls={`preview-panel-${index + 1}`}
                                             class:list={['thumb', { 'is-active': index === 0 }]}
                                             data-thumb={index}
                                             aria-selected={index === 0 ? 'true' : 'false'}
                                             tabindex={index === 0 ? 0 : -1}
                                     >
-                                        <img src={shot.src} alt="" loading="lazy" decoding="async" />
                                         <span class="thumb-meta">
+                                <span class="thumb-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                                 <span class="thumb-title">{shot.title ?? `Capture ${index + 1}`}</span>
                                             {shot.plan && (
                                                     <span class:list={['thumb-plan', shot.plan === 'Pro' ? 'is-pro' : 'is-community']}>
@@ -189,14 +211,16 @@ const initial = screenshots[0];
                         </div>
                 )}
 
-                <p class="real-note">Real captures from Native2Flutter 1.0.0 running on IntelliJ IDEA.</p>
+                <p class="real-note">
+                    Captured in Native2Flutter 1.0.0 on the local <code>01-kotlin-baseline</code> sample project.
+                </p>
 
                 <dialog class="lightbox" data-lightbox aria-label="Full-size screenshot preview">
                     <div class="lightbox-inner">
                         <div class="lightbox-bar">
                             <span class="lightbox-title" data-lightbox-title></span>
                             <div class="lightbox-actions">
-                                {screenshots.length > 1 && (
+                                {items.length > 1 && (
                                         <>
                                             <button type="button" class="icon-btn" data-lb-nav="prev" aria-label="Previous screenshot">
                                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -218,7 +242,7 @@ const initial = screenshots[0];
                             </div>
                         </div>
                         <div class="lightbox-body">
-                            <img data-lightbox-img alt="" />
+                            <img data-lightbox-img alt="" draggable="false" />
                         </div>
                         <p class="lightbox-caption" data-lightbox-caption></p>
                     </div>
@@ -378,7 +402,15 @@ const initial = screenshots[0];
     }
 
     .preview-intro {
-        max-width: 620px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.75rem;
+    }
+
+    .preview-copy {
+        min-width: 0;
+        max-width: 640px;
     }
 
     .eyebrow {
@@ -396,16 +428,60 @@ const initial = screenshots[0];
         margin: 0 0 0.75rem;
     }
 
-    .preview-intro > p:last-child {
+    .preview-copy > p:last-child {
         color: var(--muted);
         line-height: 1.65;
         margin: 0;
     }
 
+    .preview-facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        flex: 0 1 420px;
+        min-width: 0;
+        gap: 0.6rem;
+    }
+
+    .preview-fact {
+        display: grid;
+        align-content: center;
+        gap: 0.2rem;
+        min-width: 0;
+        padding: 0.75rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--surface) 78%, var(--primary) 22%);
+    }
+
+    .preview-fact strong {
+        overflow: hidden;
+        color: var(--text);
+        font-size: 1rem;
+        font-variant-numeric: tabular-nums;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .preview-fact span {
+        color: var(--muted);
+        font-size: 0.66rem;
+        line-height: 1.3;
+    }
+
+    .preview-intro code,
+    .real-note code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.9em;
+        color: var(--text);
+        background: color-mix(in srgb, var(--surface-hover) 80%, transparent);
+        padding: 0.1rem 0.35rem;
+        border-radius: 5px;
+    }
+
     .preview-frame {
         min-width: 0;
         display: grid;
-        gap: 0.9rem;
+        gap: 1rem;
     }
 
     .viewer-card {
@@ -421,6 +497,7 @@ const initial = screenshots[0];
         align-items: center;
         justify-content: space-between;
         gap: 0.85rem;
+        min-width: 0;
         min-height: 46px;
         padding: 0.4rem 0.85rem;
         border-bottom: 1px solid var(--border);
@@ -516,7 +593,14 @@ const initial = screenshots[0];
         background: var(--surface);
         color: var(--text);
         cursor: pointer;
-        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+        transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .image-trigger,
+    .icon-btn,
+    .thumb {
+        -webkit-user-select: none;
+        user-select: none;
     }
 
     .icon-btn:hover {
@@ -531,22 +615,40 @@ const initial = screenshots[0];
         outline-offset: 2px;
     }
 
+    /* Fixed comfortable height prevents layout jumps across square & wide captures */
     .stage-viewport {
-        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        height: clamp(360px, 68vh, 720px);
+        height: clamp(360px, 68svh, 720px);
+        padding: clamp(0.85rem, 2.4vw, 1.5rem);
+        background:
+            radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--surface) 68%, var(--primary) 32%), transparent 76%),
+            color-mix(in srgb, var(--bg) 88%, var(--primary) 12%);
     }
 
     .stage-slide {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
         margin: 0;
     }
 
     .stage-slide.is-active {
+        display: flex;
         animation: shotFade 0.22s ease both;
     }
 
     .image-trigger {
         appearance: none;
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
+        height: 100%;
+        min-width: 0;
         padding: 0;
         border: 0;
         background: transparent;
@@ -555,11 +657,17 @@ const initial = screenshots[0];
 
     .stage-slide img {
         display: block;
-        width: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
         height: auto;
-        max-height: 640px;
         object-fit: contain;
-        background: var(--bg);
+        border-radius: 8px;
+        border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+        box-shadow: 0 16px 42px color-mix(in srgb, var(--shadow) 80%, transparent);
+        -webkit-user-drag: none;
+        -webkit-user-select: none;
+        user-select: none;
     }
 
     .caption-bar {
@@ -567,7 +675,7 @@ const initial = screenshots[0];
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        padding: 0.8rem 1rem;
+        padding: 0.85rem 1rem;
         border-top: 1px solid var(--border);
         background: var(--surface);
     }
@@ -587,23 +695,32 @@ const initial = screenshots[0];
     }
 
     .thumb-strip {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 0.65rem;
+        display: flex;
+        gap: 0.55rem;
+        min-width: 0;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        scrollbar-color: var(--border) transparent;
+        scrollbar-width: thin;
+        scroll-snap-type: x proximity;
     }
 
     .thumb {
         appearance: none;
         display: flex;
-        flex-direction: column;
-        gap: 0.45rem;
-        padding: 0.45rem;
+        flex: 1 0 150px;
+        align-items: center;
+        max-width: 205px;
+        min-width: 0;
+        min-height: 42px;
+        padding: 0.5rem 0.65rem;
         text-align: left;
         border-radius: 12px;
         border: 1px solid var(--border);
         background: var(--surface);
         color: var(--text);
         cursor: pointer;
+        scroll-snap-align: start;
         transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
     }
 
@@ -617,49 +734,64 @@ const initial = screenshots[0];
         background: color-mix(in srgb, var(--primary) 9%, var(--surface));
     }
 
-    .thumb img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        object-position: top center;
-        border-radius: 7px;
-        border: 1px solid var(--border);
-        background: var(--bg);
-    }
-
     .thumb-meta {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.4rem;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.45rem;
         min-width: 0;
     }
 
+    .thumb-index {
+        flex-shrink: 0;
+        color: var(--accent);
+        font-size: 0.66rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 750;
+    }
+
     .thumb-title {
+        flex: 1;
+        min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font-size: 0.76rem;
+        font-size: 0.78rem;
         font-weight: 600;
     }
 
     .thumb-plan {
         flex-shrink: 0;
-        padding: 0.1rem 0.4rem;
+        padding: 0.1rem 0.42rem;
         border-radius: 999px;
-        font-size: 0.64rem;
+        font-size: 0.65rem;
         font-weight: 700;
     }
 
     .real-note {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
         margin: 0;
+        padding: 0.65rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
         font-size: 0.74rem;
         color: var(--muted);
-        text-align: right;
+        line-height: 1.5;
     }
 
-    /* Full-size lightbox */
+    .real-note::before {
+        flex: 0 0 0.45rem;
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: var(--accent);
+        content: '';
+    }
+
     .lightbox {
         width: min(96vw, 1360px);
         max-height: 94vh;
@@ -672,7 +804,7 @@ const initial = screenshots[0];
     }
 
     .lightbox::backdrop {
-        background: rgba(8, 12, 18, 0.78);
+        background: rgba(8, 12, 18, 0.8);
         backdrop-filter: blur(6px);
     }
 
@@ -698,23 +830,28 @@ const initial = screenshots[0];
     }
 
     .lightbox-body {
+        display: grid;
+        place-items: center;
         overflow: auto;
         background: var(--bg);
-        padding: 0.5rem;
+        padding: 0.75rem;
     }
 
     .lightbox-body img {
         display: block;
         width: auto;
         max-width: 100%;
-        max-height: calc(94vh - 120px);
+        max-height: calc(94vh - 130px);
         margin: 0 auto;
         border-radius: 6px;
+        -webkit-user-drag: none;
+        -webkit-user-select: none;
+        user-select: none;
     }
 
     .lightbox-caption {
         margin: 0;
-        padding: 0.7rem 0.95rem;
+        padding: 0.75rem 0.95rem;
         border-top: 1px solid var(--border);
         font-size: 0.82rem;
         color: var(--muted);
@@ -725,9 +862,78 @@ const initial = screenshots[0];
         to { opacity: 1; transform: translateY(0); }
     }
 
+    @media (max-width: 860px) {
+        .preview-intro {
+            align-items: stretch;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .preview-facts {
+            flex-basis: auto;
+            max-width: 460px;
+        }
+
+        .thumb-strip {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
     @media (max-width: 680px) {
         .plugin-preview {
             margin-top: 3.5rem;
+        }
+
+        .preview-copy,
+        .preview-facts,
+        .preview-frame,
+        .viewer-card,
+        .thumb-strip {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .window-bar {
+            gap: 0.45rem;
+            padding-inline: 0.55rem;
+        }
+
+        .bar-left,
+        .bar-right {
+            gap: 0.35rem;
+        }
+
+        .window-title {
+            font-size: 0.72rem;
+        }
+
+        .plan-badge {
+            display: none;
+        }
+
+        .icon-btn {
+            width: 27px;
+            height: 27px;
+        }
+
+        .preview-facts {
+            gap: 0.4rem;
+        }
+
+        .preview-fact {
+            padding: 0.65rem 0.55rem;
+        }
+
+        .stage-viewport {
+            height: clamp(250px, 58vh, 440px);
+            height: clamp(250px, 58svh, 440px);
+            min-height: 0;
+            max-height: none;
+            padding: 0.65rem;
+        }
+
+        .stage-slide img {
+            max-height: 100%;
         }
 
         .caption-bar {
@@ -744,12 +950,8 @@ const initial = screenshots[0];
             display: none;
         }
 
-        .thumb-strip {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
         .real-note {
-            text-align: left;
+            align-items: flex-start;
         }
     }
 

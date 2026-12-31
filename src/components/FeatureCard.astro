@@ -3,13 +3,17 @@ interface Props {
     label: string;
     title: string;
     description: string;
+    availability: string;
 }
 
-const { label, title, description } = Astro.props;
+const { label, title, description, availability } = Astro.props;
 ---
 
 <article class="feature-card">
-    <span class="feature-label">{label}</span>
+    <div class="feature-card-top">
+        <span class="feature-label">{label}</span>
+        <span class="feature-availability">{availability}</span>
+    </div>
     <h3>{title}</h3>
     <p>{description}</p>
 </article>
@@ -33,6 +37,30 @@ const { label, title, description } = Astro.props;
         font-weight: 700;
         color: var(--accent);
         margin-bottom: 0.65rem;
+    }
+
+    .feature-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .feature-card-top .feature-label {
+        margin: 0;
+    }
+
+    .feature-availability {
+        flex: 0 0 auto;
+        padding: 0.25rem 0.55rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg);
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 700;
+        line-height: 1.2;
     }
 
     h3 {

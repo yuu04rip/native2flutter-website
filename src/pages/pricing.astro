@@ -81,44 +81,349 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 </article>
             </section>
 
-            <section class="content-section" aria-labelledby="comparison-title">
-                <div class="section-heading">
-                    <p class="eyebrow">PLAN COMPARISON</p>
-                    <h2 id="comparison-title">Community vs Pro</h2>
-                    <p>Community is available today. Pro capabilities are planned for commercial release; checkout is not live yet.</p>
+            <section class="content-section" aria-labelledby="comparison-title" data-comparison-section>
+                <div class="comparison-header">
+                    <div class="section-heading">
+                        <p class="eyebrow">PLAN COMPARISON</p>
+                        <h2 id="comparison-title">Community vs Pro</h2>
+                        <p>Community is available today. Pro capabilities are planned for commercial release; checkout is not live yet.</p>
+                    </div>
+
+                    <div class="filter-bar" role="group" aria-label="Filter comparison features">
+                        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+                            All <span class="filter-count">14</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="community" aria-pressed="false">
+                            Community <span class="filter-count">8</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="pro" aria-pressed="false">
+                            Pro only <span class="filter-count">6</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="table-wrap" role="region" aria-label="Community and Pro feature comparison" tabindex="0">
-                    <table>
-                        <thead>
+
+                <p class="scroll-hint" aria-hidden="true">Swipe horizontally to compare plans &rarr;</p>
+
+                <div class="comparison-card">
+                    <div class="table-wrap" role="region" aria-label="Community and Pro feature comparison" tabindex="0">
+                        <table class="comparison-table">
+                            <colgroup>
+                                <col class="col-feature" />
+                                <col class="col-plan" />
+                                <col class="col-plan" />
+                            </colgroup>
+                            <thead>
                             <tr>
-                                <th scope="col">Feature</th>
-                                <th scope="col" class="comparison-plan"><span>Community</span><small>Available now</small></th>
-                                <th scope="col" class="comparison-plan pro-column"><span>Pro</span><small>Coming soon</small></th>
+                                <th scope="col" class="th-feature sticky-col">Feature &amp; capability</th>
+                                <th scope="col" class="comparison-plan">
+                                    <span class="plan-name">Community</span>
+                                    <span class="header-pill available">Free &middot; Available</span>
+                                </th>
+                                <th scope="col" class="comparison-plan pro-column">
+                                    <span class="plan-name">Pro</span>
+                                    <span class="header-pill early-access">Coming soon</span>
+                                </th>
                             </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="feature-group"><th scope="rowgroup" colspan="3">Analysis &amp; insights</th></tr>
-                            <tr><th scope="row">Project Analyzer (local)</th><td><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Dependency Intelligence</th><td><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Migration Quality</th><td><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Dashboard &amp; Charts</th><td><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr class="feature-group"><th scope="rowgroup" colspan="3">Migration &amp; validation</th></tr>
-                            <tr><th scope="row">Single-class basic preview &amp; diff</th><td><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Structural validation</th><td><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Safe read-only inspection</th><td><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Batch diff &amp; Dart code generation</th><td class="not-included"><span role="img" aria-label="Not included">—</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Full file writing (with backups)</th><td class="not-included"><span role="img" aria-label="Not included">—</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Advanced conflict management</th><td class="not-included"><span role="img" aria-label="Not included">—</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Advanced validation</th><td class="not-included"><span role="img" aria-label="Not included">—</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Integrity manifest (<code>.n2f_manifest.json</code>)</th><td class="not-included"><span role="img" aria-label="Not included">—</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr><th scope="row">Local <code>dart analyze</code> integration</th><td class="not-included"><span role="img" aria-label="Not included">—</span></td><td class="pro-column"><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td></tr>
-                            <tr class="feature-group"><th scope="rowgroup" colspan="3">License &amp; access</th></tr>
-                            <tr><th scope="row">Works without license key / network</th><td><span class="comparison-mark yes" role="img" aria-label="Included">✓</span></td><td class="pro-column plan-requirement">Signed <code>N2F1</code> token required</td></tr>
-                        </tbody>
-                    </table>
+                            </thead>
+
+                            <tbody data-feature-group>
+                            <tr class="feature-group">
+                                <th scope="rowgroup" colspan="3" class="sticky-group">
+                                        <span class="group-title">
+                                            <span class="group-dot" aria-hidden="true"></span>
+                                            Analysis &amp; insights
+                                        </span>
+                                </th>
+                            </tr>
+                            <tr data-tier="community">
+                                <th scope="row" class="sticky-col">
+                                    <span class="feature-name">Project Analyzer (local)</span>
+                                    <small class="feature-desc">Scan Kotlin classes and classify migration readiness offline.</small>
+                                </th>
+                                <td class="status-cell">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="community">
+                                <th scope="row" class="sticky-col">
+                                    <span class="feature-name">Dependency Intelligence</span>
+                                    <small class="feature-desc">Inventory Android/Jetpack &amp; Kotlin dependencies with Flutter guidance.</small>
+                                </th>
+                                <td class="status-cell">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="community">
+                                <th scope="row" class="sticky-col">
+                                    <span class="feature-name">Migration Quality</span>
+                                    <small class="feature-desc">Surface actionable warnings, info findings, and issue hotspots.</small>
+                                </th>
+                                <td class="status-cell">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="community">
+                                <th scope="row" class="sticky-col">
+                                    <span class="feature-name">Dashboard &amp; Charts</span>
+                                    <small class="feature-desc">Readiness breakdown, class filters, and dependency network view.</small>
+                                </th>
+                                <td class="status-cell">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            </tbody>
+
+                            <tbody data-feature-group>
+                            <tr class="feature-group">
+                                <th scope="rowgroup" colspan="3" class="sticky-group">
+                                        <span class="group-title">
+                                            <span class="group-dot" aria-hidden="true"></span>
+                                            Migration &amp; validation
+                                        </span>
+                                </th>
+                            </tr>
+                            <tr data-tier="community">
+                                <th scope="row" class="sticky-col">
+                                    <span class="feature-name">Single-class basic preview &amp; diff</span>
+                                    <small class="feature-desc">Review one Kotlin class conversion before making changes.</small>
+                                </th>
+                                <td class="status-cell">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="community">
+                                <th scope="row" class="sticky-col">
+                                    <span class="feature-name">Structural validation</span>
+                                    <small class="feature-desc">Run baseline structural checks on generated preview output.</small>
+                                </th>
+                                <td class="status-cell">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="community">
+                                <th scope="row" class="sticky-col">
+                                    <span class="feature-name">Safe read-only inspection</span>
+                                    <small class="feature-desc">Explore output safely without modifying project files.</small>
+                                </th>
+                                <td class="status-cell">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="pro">
+                                <th scope="row" class="sticky-col">
+                                        <span class="feature-name">
+                                            Batch diff &amp; Dart code generation
+                                            <span class="row-pro-tag">Pro</span>
+                                        </span>
+                                    <small class="feature-desc">Generate and diff Dart output across multiple classes at once.</small>
+                                </th>
+                                <td class="status-cell not-included">
+                                        <span class="status-mark no" role="img" aria-label="Not included">
+                                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="pro">
+                                <th scope="row" class="sticky-col">
+                                        <span class="feature-name">
+                                            Full file writing (with backups)
+                                            <span class="row-pro-tag">Pro</span>
+                                        </span>
+                                    <small class="feature-desc">Write generated Dart files safely to your target output folder.</small>
+                                </th>
+                                <td class="status-cell not-included">
+                                        <span class="status-mark no" role="img" aria-label="Not included">
+                                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="pro">
+                                <th scope="row" class="sticky-col">
+                                        <span class="feature-name">
+                                            Advanced conflict management
+                                            <span class="row-pro-tag">Pro</span>
+                                        </span>
+                                    <small class="feature-desc">Handle collisions when writing into existing Flutter projects.</small>
+                                </th>
+                                <td class="status-cell not-included">
+                                        <span class="status-mark no" role="img" aria-label="Not included">
+                                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="pro">
+                                <th scope="row" class="sticky-col">
+                                        <span class="feature-name">
+                                            Advanced validation
+                                            <span class="row-pro-tag">Pro</span>
+                                        </span>
+                                    <small class="feature-desc">Extended checks beyond Community structural validation.</small>
+                                </th>
+                                <td class="status-cell not-included">
+                                        <span class="status-mark no" role="img" aria-label="Not included">
+                                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="pro">
+                                <th scope="row" class="sticky-col">
+                                        <span class="feature-name">
+                                            Integrity manifest (<code>.n2f_manifest.json</code>)
+                                            <span class="row-pro-tag">Pro</span>
+                                        </span>
+                                    <small class="feature-desc">Track written output files with SHA-256 hashes.</small>
+                                </th>
+                                <td class="status-cell not-included">
+                                        <span class="status-mark no" role="img" aria-label="Not included">
+                                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            <tr data-tier="pro">
+                                <th scope="row" class="sticky-col">
+                                        <span class="feature-name">
+                                            Local <code>dart analyze</code> integration
+                                            <span class="row-pro-tag">Pro</span>
+                                        </span>
+                                    <small class="feature-desc">Run your local Dart executable directly on generated files.</small>
+                                </th>
+                                <td class="status-cell not-included">
+                                        <span class="status-mark no" role="img" aria-label="Not included">
+                                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                            </tr>
+                            </tbody>
+
+                            <tbody data-feature-group>
+                            <tr class="feature-group">
+                                <th scope="rowgroup" colspan="3" class="sticky-group">
+                                        <span class="group-title">
+                                            <span class="group-dot" aria-hidden="true"></span>
+                                            License &amp; access
+                                        </span>
+                                </th>
+                            </tr>
+                            <tr data-tier="community">
+                                <th scope="row" class="sticky-col">
+                                    <span class="feature-name">Works without license key / network</span>
+                                    <small class="feature-desc">Community needs no key; Pro verifies tokens locally via Ed25519.</small>
+                                </th>
+                                <td class="status-cell">
+                                        <span class="status-mark yes" role="img" aria-label="Included">
+                                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
+                                </td>
+                                <td class="status-cell pro-column">
+                                    <span class="token-pill">Signed <code>N2F1</code> token</span>
+                                    <small class="token-sub">14-day local grace</small>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div class="table-key">
+                            <span>
+                                <span class="status-mark yes is-mini" aria-hidden="true">
+                                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                </span>
+                                Included
+                            </span>
+                            <span>
+                                <span class="status-mark no is-mini" aria-hidden="true">
+                                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+                                </span>
+                                Not included
+                            </span>
+                            <span>
+                                <span class="row-pro-tag">Pro</span>
+                                Unlocked with Pro token
+                            </span>
+                        </div>
+                        <p class="table-note">Optional Assisted baseline Markdown export is disabled by default and is not gated by a license plan. <code>TEAM</code> licenses are reserved for a future release.</p>
+                    </div>
                 </div>
-                <p class="table-key"><span><span class="comparison-mark yes" aria-hidden="true">✓</span> Included</span><span><span class="not-included-mark" aria-hidden="true">—</span> Not included</span></p>
-                <p class="table-note">Optional Assisted baseline Markdown export is disabled by default and is not gated by a license plan. <code>TEAM</code> licenses are reserved for a future release.</p>
             </section>
 
             <section class="info-grid" aria-label="Licensing details and known limitations">
@@ -178,11 +483,56 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                     <a class="contact-cta" href="mailto:delgiova04@gmail.com">Send a message <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
-
         </div>
     </main>
     <Footer />
 </MainLayout>
+
+<script>
+    function initComparisonFilters() {
+        const sections = document.querySelectorAll<HTMLElement>('[data-comparison-section]');
+
+        sections.forEach((section) => {
+            if (section.dataset.n2fInit === 'true') return;
+            section.dataset.n2fInit = 'true';
+
+            const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+            const groups = Array.from(section.querySelectorAll<HTMLElement>('[data-feature-group]'));
+            if (!buttons.length || !groups.length) return;
+
+            const applyFilter = (filter: string) => {
+                buttons.forEach((btn) => {
+                    const active = btn.dataset.filter === filter;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-pressed', String(active));
+                });
+
+                groups.forEach((group) => {
+                    const rows = Array.from(group.querySelectorAll<HTMLTableRowElement>('tr[data-tier]'));
+                    let visibleCount = 0;
+
+                    rows.forEach((row) => {
+                        const tier = row.dataset.tier;
+                        const visible = filter === 'all' || tier === filter;
+                        row.hidden = !visible;
+                        if (visible) visibleCount += 1;
+                    });
+
+                    group.hidden = visibleCount === 0;
+                });
+            };
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    applyFilter(btn.dataset.filter ?? 'all');
+                });
+            });
+        });
+    }
+
+    initComparisonFilters();
+    document.addEventListener('astro:page-load', initComparisonFilters);
+</script>
 
 <style>
     .page { padding: 4rem 0 5rem; }
@@ -191,6 +541,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.035em; line-height: 1.08; margin: 0 0 1rem; }
     .lead { color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.15rem); line-height: 1.65; margin: 0 auto 0.75rem; max-width: 690px; }
     .micro-note { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+    /* Plan cards */
     .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 1.1rem; }
     .plan-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); background: var(--surface); border-radius: 18px; padding: 1.6rem; box-shadow: 0 12px 32px var(--shadow); }
     .pro-card { border-color: color-mix(in srgb, var(--primary) 60%, var(--border)); background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 10%, var(--surface)), var(--surface) 44%); }
@@ -217,38 +569,373 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .availability-note { color: var(--muted); font-size: 0.78rem; line-height: 1.5; margin: 0 0 1rem; }
     .team-note { color: var(--muted); font-size: 0.9rem; line-height: 1.55; margin: 0 0 1.2rem; }
     .text-link { color: var(--accent); font-size: 0.88rem; font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 0.2em; margin-top: auto; }
+
+    /* Sections */
     .content-section { margin-top: 4.5rem; }
-    .section-heading { margin-bottom: 1.2rem; }
     .section-heading h2, .info-card h2, .contact-copy h2 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); letter-spacing: -0.02em; margin: 0 0 0.5rem; }
-    .section-heading > p:last-child { color: var(--muted); margin: 0; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
-    table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 0.78rem 1rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    thead th { color: var(--text); background: var(--surface-hover); font-size: 0.83rem; }
-    thead th:not(:first-child), tbody td { text-align: center; }
-    .comparison-plan span { display: block; font-size: 0.9rem; }
-    .comparison-plan small { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.68rem; font-weight: 500; }
-    .pro-column { background: color-mix(in srgb, var(--primary) 5%, var(--surface)); }
-    tbody th { color: var(--text); font-weight: 550; }
-    td { color: var(--muted); }
-    td:not(.not-included) { color: var(--text); }
-    .comparison-mark { display: inline-grid; width: 1.45rem; height: 1.45rem; place-items: center; border-radius: 50%; font-size: 0.82rem; font-weight: 800; line-height: 1; }
-    .comparison-mark.yes { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-    .not-included { color: var(--muted); text-align: center; }
-    .feature-group th { padding-top: 1rem; padding-bottom: 0.5rem; border-bottom: 0; color: var(--accent); background: color-mix(in srgb, var(--primary) 4%, var(--surface)); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.08em; text-align: left; text-transform: uppercase; }
-    .plan-requirement { font-size: 0.78rem; line-height: 1.45; }
-    .table-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.75rem 0 0; color: var(--muted); font-size: 0.8rem; }
-    .table-key > span { display: inline-flex; align-items: center; gap: 0.4rem; }
-    .not-included-mark { color: var(--muted); font-size: 1rem; font-weight: 700; }
-    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-    .table-note { color: var(--muted); font-size: 0.86rem; line-height: 1.55; margin: 0.8rem 0 0; }
+    .section-heading > p:last-child { color: var(--muted); margin: 0; max-width: 60ch; line-height: 1.6; }
+
+    /* Comparison header & filters */
+    .comparison-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.28rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        box-shadow: 0 6px 18px -12px var(--shadow);
+    }
+
+    .filter-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+        padding: 0.42rem 0.82rem;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .filter-btn:hover {
+        color: var(--text);
+    }
+
+    .filter-btn.is-active {
+        background: color-mix(in srgb, var(--primary) 15%, var(--surface));
+        color: var(--text);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 34%, transparent);
+    }
+
+    .filter-btn:focus-visible,
+    .table-wrap:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+
+    .filter-count {
+        font-size: 0.72rem;
+        font-variant-numeric: tabular-nums;
+        padding: 0.08rem 0.42rem;
+        border-radius: 999px;
+        color: var(--muted);
+        background: color-mix(in srgb, var(--text) 6%, transparent);
+    }
+
+    .filter-btn.is-active .filter-count {
+        color: var(--accent);
+        background: color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+
+    .scroll-hint {
+        display: none;
+        margin: 0 0 0.5rem;
+        font-size: 0.76rem;
+        color: var(--muted);
+    }
+
+    /* Comparison table card */
+    .comparison-card {
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: 0 20px 48px -28px var(--shadow);
+        overflow: hidden;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .comparison-table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.9rem;
+    }
+
+    .col-feature { width: 52%; }
+    .col-plan { width: 24%; }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.95rem 1.15rem;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    /* Header row */
+    .comparison-table thead th {
+        background: var(--surface-hover);
+        color: var(--text);
+        border-bottom: 1px solid var(--border);
+        padding-top: 1.15rem;
+        padding-bottom: 1.15rem;
+    }
+
+    .th-feature {
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .comparison-plan {
+        text-align: center;
+    }
+
+    .plan-name {
+        display: block;
+        font-size: 1rem;
+        font-weight: 750;
+        letter-spacing: -0.015em;
+        color: var(--text);
+        margin-bottom: 0.35rem;
+    }
+
+    .header-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.16rem 0.56rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+    }
+
+    /* Elevated Pro column */
+    .comparison-table .pro-column {
+        background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+        border-left: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+    }
+
+    .comparison-table thead th.pro-column {
+        background: color-mix(in srgb, var(--primary) 10%, var(--surface-hover));
+        box-shadow: inset 0 3px 0 0 var(--primary);
+    }
+
+    /* Sticky first column for mobile horizontal scrolling */
+    .sticky-col {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--surface);
+        box-shadow: 1px 0 0 var(--border);
+    }
+
+    .comparison-table thead .sticky-col {
+        z-index: 3;
+        background: var(--surface-hover);
+    }
+
+    /* Group header rows */
+    .feature-group th {
+        padding: 0.72rem 1.15rem;
+        background: color-mix(in srgb, var(--primary) 4%, var(--surface));
+        border-bottom: 1px solid var(--border);
+    }
+
+    .group-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 750;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+    }
+
+    .group-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+
+    /* Feature cells */
+    .comparison-table tbody tr[data-tier] th[scope='row'] {
+        font-weight: 500;
+        color: var(--text);
+    }
+
+    .feature-name {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.35;
+    }
+
+    .feature-name code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.85em;
+        padding: 0.08rem 0.34rem;
+        border-radius: 5px;
+        background: color-mix(in srgb, var(--surface-hover) 85%, var(--bg));
+        border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    }
+
+    .feature-desc {
+        display: block;
+        margin-top: 0.22rem;
+        font-size: 0.79rem;
+        font-weight: 400;
+        line-height: 1.42;
+        color: var(--muted);
+    }
+
+    .row-pro-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.1rem 0.42rem;
+        border-radius: 999px;
+        font-size: 0.65rem;
+        font-weight: 750;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--primary);
+        background: color-mix(in srgb, var(--primary) 13%, transparent);
+        border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+
+    /* Opaque row hover so sticky column never bleeds through */
+    .comparison-table tbody tr[data-tier] {
+        transition: background-color 0.14s ease;
+    }
+
+    .comparison-table tbody tr[data-tier]:hover th[scope='row'],
+    .comparison-table tbody tr[data-tier]:hover td:not(.pro-column) {
+        background: color-mix(in srgb, var(--primary) 4%, var(--surface));
+    }
+
+    .comparison-table tbody tr[data-tier]:hover td.pro-column {
+        background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+    }
+
+    /* Status cells */
+    .status-cell {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .status-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 1.65rem;
+        height: 1.65rem;
+        border-radius: 50%;
+    }
+
+    .status-mark.is-mini {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .status-mark.yes {
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 15%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
+    .status-mark.no {
+        color: var(--muted);
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+    }
+
+    .token-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.24rem 0.62rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 650;
+        color: var(--text);
+        background: color-mix(in srgb, var(--primary) 13%, var(--surface));
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .token-pill code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.92em;
+    }
+
+    .token-sub {
+        display: block;
+        margin-top: 0.28rem;
+        font-size: 0.72rem;
+        color: var(--muted);
+    }
+
+    .comparison-table tbody[hidden],
+    .comparison-table tr[hidden] {
+        display: none;
+    }
+
+    /* Unified footer inside card */
+    .table-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        padding: 1rem 1.15rem;
+        background: color-mix(in srgb, var(--surface-hover) 55%, var(--surface));
+    }
+
+    .table-key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem 1.35rem;
+        color: var(--muted);
+        font-size: 0.8rem;
+    }
+
+    .table-key > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+    }
+
+    .table-note {
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.55;
+        margin: 0;
+    }
+
+    /* Info cards, next steps, contact */
     .info-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.1rem; margin-top: 2.5rem; }
     .info-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 1.5rem; }
     .info-card h2 { font-size: 1.3rem; margin-bottom: 0.8rem; }
     .info-card p:not(.eyebrow), .info-card li { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
     .info-card p:not(.eyebrow) { margin: 0; }
     .info-card ul { display: grid; gap: 0.65rem; padding-left: 1.15rem; margin: 0; }
-    .next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+    .next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.2rem; }
     .next-card { display: flex; min-height: 205px; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 1.2rem; transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease; }
     .next-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: var(--surface-hover); }
     .step-number { display: grid; width: 2rem; height: 2rem; place-items: center; margin-bottom: 1rem; border-radius: 9px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 0.72rem; font-weight: 750; }
@@ -263,12 +950,45 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .contact-email { color: var(--accent); font-size: 0.88rem; font-weight: 650; }
     .contact-cta { display: inline-flex; align-items: center; gap: 0.55rem; border-radius: 9px; padding: 0.65rem 0.85rem; color: #fff; background: var(--primary); font-size: 0.85rem; font-weight: 650; }
     .contact-cta:hover { background: var(--primary-hover); }
+
     @media (max-width: 900px) {
         .plans { grid-template-columns: 1fr 1fr; }
         .team-card { grid-column: 1 / -1; }
         .team-card .plan-heading { min-height: 0; }
         .info-grid { grid-template-columns: 1fr; }
     }
+
+    @media (max-width: 680px) {
+        .comparison-header {
+            align-items: flex-start;
+        }
+
+        .filter-bar {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .scroll-hint {
+            display: block;
+        }
+
+        .comparison-table {
+            min-width: 590px;
+        }
+
+        .col-feature { width: 54%; }
+        .col-plan { width: 23%; }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 0.82rem 0.85rem;
+        }
+
+        .feature-desc {
+            font-size: 0.75rem;
+        }
+    }
+
     @media (max-width: 620px) {
         .page { padding: 2.8rem 0 3.5rem; }
         .pricing-hero { margin-bottom: 2rem; text-align: left; }
@@ -284,5 +1004,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         .contact-email { text-align: center; }
         .contact-cta { justify-content: center; }
     }
-    @media (prefers-reduced-motion: reduce) { .next-card { transition: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+        .next-card,
+        .filter-btn,
+        .comparison-table tbody tr[data-tier] {
+            transition: none;
+        }
+    }
 </style>
