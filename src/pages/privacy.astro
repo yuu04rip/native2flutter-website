@@ -7,42 +7,101 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <MainLayout
-        title="Privacy & Optional AI — Native2Flutter"
-        description="Offline-first Kotlin analysis, explicit control over optional AI providers, and local integrity tracking."
+        title="Privacy — Native2Flutter"
+        description="Privacy information for the Native2Flutter website and its IntelliJ IDEA / Android Studio plugin."
 >
     <Navbar />
     <main class="page">
         <div class="container narrow">
-            <p class="eyebrow">PRIVACY &amp; SECURITY</p>
-            <h1>Your code stays yours.</h1>
+            <p class="eyebrow">PRIVACY NOTICE</p>
+            <h1>Website and plugin privacy</h1>
             <p class="lead">
-                Native2Flutter is designed around local execution. Project analysis, preview generation,
-                file writing, structural checks, and integrity verification work without requiring an
-                external AI service.
+                Updated 31 December 2026. This notice distinguishes information that may be processed when you
+                visit this static website from the project and license data handled by the Native2Flutter plugin.
             </p>
 
             <section class="block">
-                <h2>Offline-first analysis</h2>
+                <h2>This website</h2>
                 <p>
-                    Kotlin project scanning, dependency mapping, migration previews, and output validation run
-                    locally inside your IDE and build environment.
+                    The website is published on GitHub Pages. GitHub may process basic technical request data,
+                    such as IP addresses, to deliver and secure the site under its own
+                    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noreferrer">Privacy Statement</a>.
+                    The site code does not add analytics, telemetry, contact forms, or first-party cookies.
+                </p>
+                <p>
+                    The theme selector stores your explicit <code>dark</code> or <code>light</code> choice in
+                    <code>localStorage</code> in your browser under <code>n2f-theme</code>. Selecting
+                    <strong>System</strong> removes that preference. This setting stays in the browser and is not
+                    sent to Native2Flutter by the website.
+                </p>
+                <p>
+                    Links to GitHub and the JetBrains Marketplace lead to third-party services; their own privacy
+                    terms apply if you visit them. This website has no account, checkout, or newsletter feature.
                 </p>
             </section>
 
             <section class="block">
-                <h2>Optional AI assistance</h2>
+                <h2>Plugin: local processing</h2>
                 <p>
-                    AI integrations are strictly optional and off by default unless explicitly configured. No
-                    source files are sent to third-party endpoints automatically.
+                    Project scanning, Kotlin analysis, dependency detection, diagnostics, preview generation,
+                    structural validation, and file writing run locally in the IDE. When used, <code>dart analyze</code>
+                    runs the Dart executable configured on your computer. These operations do not transmit project
+                    source, generated output, or analysis results to Native2Flutter.
+                </p>
+                <p>
+                    Generated files, backups, reports, and <code>.n2f_manifest.json</code> are written only to local
+                    locations you select. An optional baseline export, when explicitly enabled, also remains local.
+                    The manifest tracks SHA-256 hashes of managed files and excludes itself and
+                    <code>.n2f_backups/</code>.
                 </p>
             </section>
 
             <section class="block">
-                <h2>Output &amp; navigation boundaries</h2>
+                <h2>License data and network status</h2>
+                <p>
+                    Community works without a license key or network connection. If you activate Pro, the signed
+                    <code>N2F1</code> token is stored via the IDE <code>PasswordSafe</code>; license check status
+                    and timestamps are kept in IDE settings, outside the project. The plugin does not intentionally
+                    write the token to project files or logs.
+                </p>
+                <p>
+                    Version 1.0.0 has no configured production license-verification endpoint and sends no license
+                    data to a Native2Flutter server. The first local check of a valid token anchors the 14-day
+                    offline grace period; this is not remote verification. No product analytics or telemetry are
+                    included in this release.
+                </p>
+            </section>
+
+            <section class="block">
+                <h2>Third parties and security boundaries</h2>
+                <p>
+                    The plugin runs on the IntelliJ Platform and may rely on the host IDE's credential storage.
+                    Review the privacy terms for your IDE and any SDK or third-party provider you configure. The
+                    1.0.0 standard workflow does not automatically send project content to an AI service.
+                </p>
                 <ul>
-                    <li><code>.n2f_manifest.json</code> tracks SHA-256 hashes of managed output files locally, excluding <code>.n2f_backups/</code> and the manifest itself.</li>
-                    <li><code>OutputNavigationResolver</code> restricts diagnostic navigation to authorized project or output roots, blocking path traversal and out-of-root symlinks.</li>
+                    <li><code>OutputNavigationResolver</code> restricts diagnostic navigation to authorized project or output roots and blocks path traversal and out-of-root symlinks.</li>
+                    <li>The runtime third-party dependency inventory and applicable notices are listed in <a href="https://github.com/yuu04rip/Native2Flutter/blob/master/THIRD_PARTY_NOTICES" target="_blank" rel="noreferrer">THIRD_PARTY_NOTICES</a>.</li>
                 </ul>
+            </section>
+
+            <section class="block">
+                <h2>Contact and your choices</h2>
+                <p>
+                    The plugin privacy notice identifies Giovanni De Luca as controller/publisher. For privacy
+                    questions or requests concerning correspondence sent to the publisher, contact
+                    <a href="mailto:delgiova04@gmail.com">delgiova04@gmail.com</a>. Website access-log handling is
+                    governed by GitHub's published privacy terms; the publisher does not obtain project data from
+                    the plugin's local analysis. For correspondence with the publisher, you may request access,
+                    correction, or deletion of that correspondence and exercise other applicable data-protection
+                    rights, including lodging a complaint with your competent supervisory authority.
+                </p>
+                <p>
+                    For the complete plugin-specific notice, see
+                    <a href="https://github.com/yuu04rip/Native2Flutter/blob/master/PRIVACY.md" target="_blank" rel="noreferrer">PRIVACY.md</a>.
+                    That notice will need to be updated before any production license-verification service or new
+                    data practice is enabled.
+                </p>
             </section>
 
             <p class="back-link"><a href={`${base}/`}>&larr; Back to overview</a></p>

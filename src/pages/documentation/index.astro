@@ -13,8 +13,8 @@ const troubleshooting = [
     },
     {
         code: 'SKIPPED (Integrity)',
-        meaning: 'No readable .n2f_manifest.json file was found in the output root.',
-        action: 'Run Write files on the output directory to create or update the manifest, then re-run Validate output.',
+        meaning: 'No usable generation manifest was found in the output root.',
+        action: 'With Pro, complete a successful authorized write to create or update the manifest, then re-run Validate output.',
     },
     {
         code: 'EXTERNAL_MODIFICATION',
@@ -32,65 +32,127 @@ const troubleshooting = [
         action: 'Check exitCode, duration, and SDK logs, then re-run Validate output.',
     },
 ];
+
+const sourceDocs = [
+    { label: 'README', file: 'README.md', description: 'Overview, requirements, installation, and build commands.' },
+    { label: 'User Guide', file: 'USER_GUIDE.md', description: 'Full workflow, feature matrix, licensing, limitations, and troubleshooting.' },
+    { label: 'Changelog', file: 'CHANGELOG.md', description: 'Release history and known limitations.' },
+    { label: 'Privacy Notice', file: 'PRIVACY.md', description: 'Plugin data handling and verification-service status.' },
+    { label: 'EULA', file: 'EULA.md', description: 'End-user terms for the software.' },
+    { label: 'Commercial License', file: 'LICENSE', description: 'Proprietary license grant and restrictions.' },
+    { label: 'Third-Party Notices', file: 'THIRD_PARTY_NOTICES', description: 'Runtime dependencies, host IDE notices, and other dependency licenses.' },
+];
+
+const sourceDocsUrl = 'https://github.com/yuu04rip/Native2Flutter/blob/master/';
 ---
 
 <MainLayout
         title="Documentation — Native2Flutter"
-        description="Workflow, output manifest, validation dashboard, confined navigation, and troubleshooting for Native2Flutter."
+        description="Native2Flutter 1.0.0 user guide: Community and Pro features, workflow, licensing, privacy links, and troubleshooting."
 >
     <Navbar />
     <main class="doc-page">
         <div class="container doc-layout">
             <aside class="doc-nav" aria-label="Documentation sections">
                 <p class="doc-nav-title">On this page</p>
+                <a href="#quick-start">Quick Start</a>
+                <a href="#plans">Community vs Pro</a>
                 <a href="#workflow">Workflow</a>
-                <a href="#output-manifest">Output &amp; Manifest</a>
-                <a href="#validation-vs-diagnostics">Validation vs Diagnostics</a>
+                <a href="#output-validation">Output &amp; Validation</a>
+                <a href="#licensing">Licensing</a>
+                <a href="#limitations">Known limitations</a>
                 <a href="#navigation">Source Navigation</a>
                 <a href="#troubleshooting">Troubleshooting</a>
+                <a href="#official-docs">Official documents</a>
             </aside>
 
             <article class="doc-content">
                 <p class="eyebrow">DOCUMENTATION</p>
                 <h1>Native2Flutter User Guide</h1>
                 <p class="lead">
-                    Target IDE platform: <strong>2025.3</strong>. A Dart SDK is only required for the static
-                    <code>Dart analyze</code> check; Kotlin analysis, preview, file writing, structural checks,
-                    and integrity verification do not require it.
+                    Version <strong>1.0.0</strong> targets IntelliJ Platform <strong>2025.3</strong> (minimum build
+                    <code>253</code>). Community project analysis and diagnostics run locally and work without a
+                    license key or network connection. A local Dart SDK is needed only for the Pro
+                    <code>dart analyze</code> validation check.
                 </p>
+
+                <section id="quick-start" class="doc-section">
+                    <h2>Quick Start</h2>
+                    <p>
+                        Build a package with <code>&#46;&#92;gradlew.bat :plugin:buildPlugin</code> on Windows or
+                        <code>./gradlew :plugin:buildPlugin</code> on macOS/Linux. In the IDE, choose
+                        <strong>Settings | Plugins | Install Plugin from Disk</strong>, select the ZIP in
+                        <code>plugin/build/distributions/</code>, restart the IDE, and open the
+                        <strong>Native2Flutter</strong> Tool Window. These instructions do not assume a Marketplace listing.
+                    </p>
+                </section>
+
+                <section id="plans" class="doc-section">
+                    <h2>Community vs Pro</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Capability</th><th>Community</th><th>Pro</th></tr></thead>
+                            <tbody>
+                            <tr><td>Project Analyzer, Dependency Intelligence, Migration Quality, dashboard and charts</td><td>Included; local/offline</td><td>Included</td></tr>
+                            <tr><td>Preview and diff</td><td>One selected class; basic diff</td><td>Batch preview and full diff</td></tr>
+                            <tr><td>Batch Flutter code generation and full file writing</td><td>Not included; single-class preview is available</td><td>Included; writes require confirmation</td></tr>
+                            <tr><td>Advanced conflict management</td><td>Not included</td><td>Included; manual-review conflicts require confirmation</td></tr>
+                            <tr><td>Structural validation</td><td>Included</td><td>Included</td></tr>
+                            <tr><td>Integrity and <code>dart analyze</code></td><td>Not included</td><td>Included; Dart SDK needed only for <code>dart analyze</code></td></tr>
+                            <tr><td>Limited safe output inspection</td><td>Included</td><td>Included</td></tr>
+                            <tr><td><code>.n2f_manifest.json</code> creation/update</td><td>Not available; writing is Pro-only</td><td>Updated for successfully written, authorized files</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><code>TEAM</code> is reserved and cannot be activated in version 1.0.0. The plugin has no automated checkout or billing.</p>
+                </section>
 
                 <section id="workflow" class="doc-section">
                     <h2>Workflow</h2>
                     <ol class="doc-steps">
-                        <li><strong>Analyze project</strong> — Scans the Android Kotlin project and updates diagnostics and dependencies while keeping prior validation cards visible.</li>
-                        <li><strong>Build preview</strong> — Computes planned Dart files and diffs against the target folder.</li>
-                        <li><strong>Write files</strong> — Writes approved files with conflict, backup, and path safety checks, and updates <code>.n2f_manifest.json</code> for managed outputs.</li>
-                        <li><strong>Validate output</strong> — Runs the Validation Dashboard checks against the generated output.</li>
+                        <li><strong>Analyze project</strong> — Scan the open Android/Kotlin project to populate diagnostics, dependencies, and quality metrics locally.</li>
+                        <li><strong>Build preview</strong> — Select a class in <strong>Dashboard</strong> and build a preview in <strong>Generation</strong>. Community previews one selected class; Pro supports batches. Only <code>AUTOMATIC</code> results with Dart code create model/enum files.</li>
+                        <li><strong>Write files</strong> — Pro only. Review and confirm overwrites or manual-review conflicts; confirmed overwrites use backups by default in <code>.n2f_backups/</code>.</li>
+                        <li><strong>Validate output</strong> — Run Structural validation in Community; Pro also enables Integrity and the optional local <code>dart analyze</code> check.</li>
                     </ol>
+                    <p>The default output destination is <code>native2flutter-output</code> under the project root. If no diff entries are planned, <strong>Write files</strong> stays disabled.</p>
                 </section>
 
-                <section id="output-manifest" class="doc-section">
-                    <h2>Output &amp; Manifest</h2>
+                <section id="output-validation" class="doc-section">
+                    <h2>Output, Manifest &amp; Validation</h2>
                     <ul>
-                        <li><strong>Default destination:</strong> <code>native2flutter-output</code> under the project root (adjustable via output configuration).</li>
-                        <li><strong><code>.n2f_manifest.json</code>:</strong> Stores SHA-256 hashes of managed generated files in the output root, excluding backups (<code>.n2f_backups/</code>) and the manifest itself.</li>
-                        <li><strong>Bootstrap &amp; drift:</strong> Writing or reconciling an existing folder without a manifest can record current state; subsequent manual edits surface as <code>EXTERNAL_MODIFICATION</code>.</li>
+                        <li><strong><code>.n2f_manifest.json</code>:</strong> After authorized successful writes, records output mode, generation time, relative file paths, and SHA-256 hashes. The manifest excludes itself and <code>.n2f_backups/</code>.</li>
+                        <li><strong>Integrity:</strong> Pro compares managed output with its manifest. <code>EXTERNAL_MODIFICATION</code> means a hash changed; <code>MISSING_GENERATED_FILE</code> means a managed path is absent. Neither finding identifies who changed or removed a file.</li>
+                        <li><strong>Structural:</strong> Checks generated output structure and is available in Community.</li>
+                        <li><strong>Dart analyze:</strong> Pro runs the local Dart executable and requires a Dart SDK; no Dart SDK is needed for Kotlin analysis or Structural validation.</li>
+                        <li><strong>Diagnostics:</strong> Aggregates validation and project issues in a filterable list. Validation-card counts and Diagnostics totals represent overlapping issues and should not be added together.</li>
                     </ul>
                 </section>
 
-                <section id="validation-vs-diagnostics" class="doc-section">
-                    <h2>Validation vs Diagnostics</h2>
+                <section id="licensing" class="doc-section">
+                    <h2>Licensing in version 1.0.0</h2>
                     <p>
-                        The <strong>Validation</strong> tab renders three persistent cards:
-                        <strong>Dart analyze</strong> (SDK path/version, exit code, duration),
-                        <strong>Structural</strong> (expected output structure), and
-                        <strong>Integrity</strong> (manifest hash verification).
+                        Pro activation validates a signed <code>N2F1</code> token locally with the embedded Ed25519
+                        public key. The token is stored through the IDE <code>PasswordSafe</code>; check status and
+                        timestamps are held in IDE settings, not in the project. There is no configured production
+                        online verifier or verification endpoint in 1.0.0, so a locally accepted token is not proof
+                        of remote verification and the plugin sends no license data to a Native2Flutter server.
                     </p>
                     <p>
-                        The <strong>Diagnostics</strong> tab aggregates issues—including validation findings—into a
-                        single filterable list. <strong>Do not add card counts to Diagnostics totals</strong>; they
-                        represent the same underlying issues.
+                        When online verification is unavailable, the first local check anchors an offline grace
+                        period of up to 14 days, never beyond token expiry. Deactivation removes the stored token
+                        and clears local license-check metadata. Commercial checkout and <code>TEAM</code> activation
+                        are not available in this release.
                     </p>
+                </section>
+
+                <section id="limitations" class="doc-section">
+                    <h2>Known limitations</h2>
+                    <ul>
+                        <li><code>ASSISTED</code>, <code>MANUAL</code>, and <code>UNSUPPORTED</code> classes do not currently produce automatic Dart stubs. Assisted/Manual items are review/status items, not dedicated per-class migration reports.</li>
+                        <li>In <strong>Separate Directory</strong> mode, a general <code>migration_report.md</code> may still be planned even when no model or enum Dart file is generated. A preview with zero generated model files does not necessarily mean analysis failed.</li>
+                        <li>Automatic stubs and dedicated migration reports for Assisted or Manual classes are planned for version 1.1.0, not included in 1.0.0.</li>
+                    </ul>
                 </section>
 
                 <section id="navigation" class="doc-section">
@@ -132,6 +194,16 @@ const troubleshooting = [
                     <p class="back-link">
                         <a href={`${base}/`}>&larr; Back to overview</a>
                     </p>
+                </section>
+
+                <section id="official-docs" class="doc-section">
+                    <h2>Official documents</h2>
+                    <p>These release documents are maintained in the plugin repository:</p>
+                    <ul>
+                        {sourceDocs.map((doc) => (
+                            <li><a href={`${sourceDocsUrl}${doc.file}`} target="_blank" rel="noreferrer"><strong>{doc.label}</strong></a> — {doc.description}</li>
+                        ))}
+                    </ul>
                 </section>
             </article>
         </div>

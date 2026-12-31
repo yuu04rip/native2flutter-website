@@ -7,36 +7,32 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const releases = [
     {
-        version: 'Milestone 6.5 (In progress)',
-        summary: 'Documentation & Onboarding',
+        version: '1.0.0 — 29 December 2026',
+        summary: 'Community-first release',
         items: [
-            'Multi-module README aligned to IDE platform 2025.3 and Dart SDK scope.',
-            'User guide covering workflow, manifest integrity, navigation boundaries, and troubleshooting.',
-            'Tool Window empty-state onboarding and SDK_NOT_FOUND alignment with DART_EXECUTABLE.',
-        ],
-    },
-    {
-        version: 'Milestone 6.4',
-        summary: 'Validation Dashboard & Confined Navigation',
-        items: [
-            'Persistent Dart analyze, Structural, and Integrity cards with E/W/I counts and metadata.',
-            'SHA-256 output manifest (.n2f_manifest.json) with EXTERNAL_MODIFICATION and MISSING_GENERATED_FILE checks.',
-            'Aggregated Diagnostics view without double-counting and OutputNavigationResolver guardrails.',
+            'Community project analysis, Dependency Intelligence, Migration Quality, dashboard and charts, single-class preview/basic diff, and Structural validation run locally without a license key or network connection.',
+            'Pro adds batch preview and diff, Flutter code generation, full file writing, advanced conflict management, and Integrity plus optional dart analyze validation.',
+            'Authorized writes use a local .n2f_manifest.json with SHA-256 integrity tracking; the Tool Window includes persistent Dart analyze, Structural, and Integrity cards plus aggregated Diagnostics.',
+            'Pro tokens are checked locally using the embedded Ed25519 public key. The 14-day offline grace period does not indicate remote verification; no production verifier or automated checkout is configured, and TEAM cannot be activated.',
+            'The plugin targets IntelliJ Platform 2025.3 (minimum build 253). The release includes user, licensing, privacy, and third-party notices.',
+            'Known limitation: Assisted and Manual classes do not produce automatic Dart stubs or dedicated migration reports; a general migration_report.md may still be planned in Separate Directory mode. These capabilities are planned for 1.1.0.',
         ],
     },
 ];
+
+const officialChangelog = 'https://github.com/yuu04rip/Native2Flutter/blob/master/CHANGELOG.md';
 ---
 
 <MainLayout
         title="Changelog — Native2Flutter"
-        description="Recent milestones and changes in the Native2Flutter IntelliJ and Android Studio plugin."
+        description="Native2Flutter 1.0.0 release notes, plans, validation, licensing status, and known limitations."
 >
     <Navbar />
     <main class="page">
         <div class="container narrow">
             <p class="eyebrow">CHANGELOG</p>
-            <h1>Release &amp; Milestone Notes</h1>
-            <p class="lead">Track recent updates across the multi-module migration engine and Tool Window.</p>
+            <h1>Version 1.0.0 release notes</h1>
+            <p class="lead">A release summary aligned with the plugin changelog and current User Guide.</p>
 
             {releases.map((rel) => (
                     <section class="release">
@@ -50,7 +46,10 @@ const releases = [
                     </section>
             ))}
 
-            <p class="back-link"><a href={`${base}/documentation/`}>Read full documentation &rarr;</a></p>
+            <p class="back-link">
+                <a href={`${base}/documentation/`}>Read full documentation &rarr;</a> &middot;
+                <a href={officialChangelog} target="_blank" rel="noreferrer">View the complete plugin changelog</a>
+            </p>
         </div>
     </main>
     <Footer />
