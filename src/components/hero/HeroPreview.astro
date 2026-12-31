@@ -102,18 +102,19 @@ const displayMetrics = {
         >
             <div class="metrics">
                 <div class="metric">
-                    <span class="value">{displayMetrics.automatic}</span>
-                    <span class="label">Automatic</span>
+                    <span class="value value-tag">Auto</span>
+                    <span class="label">Dart generation</span>
                 </div>
                 <div class="metric">
-                    <span class="value">{displayMetrics.assisted}</span>
-                    <span class="label">Assisted</span>
+                    <span class="value value-tag">Assisted</span>
+                    <span class="label">Guided review</span>
                 </div>
                 <div class="metric">
-                    <span class="value">{displayMetrics.manual}</span>
-                    <span class="label">Manual</span>
+                    <span class="value value-tag">Manual</span>
+                    <span class="label">Flagged items</span>
                 </div>
             </div>
+
             <div class="overview">
                 <div class="overview-title">Included in local analysis</div>
                 <div class="chips">
@@ -175,7 +176,7 @@ const displayMetrics = {
     </div>
 
     <p class="placeholder-note">
-        Interactive workflow preview &mdash; replace with real IDE screenshots from your build.
+        Interactive workflow preview &mdash; sample counts from a verified Kotlin baseline project.
     </p>
     <p class="window-status" data-window-status role="status" aria-live="polite"></p>
 </div>
@@ -423,10 +424,17 @@ const displayMetrics = {
     .dot-next::after { content: '›'; font-size: 0.95rem; }
 
     .window-status {
-        margin: 0.55rem 0 0;
-        color: var(--muted);
-        font-size: 0.76rem;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
     }
+
 
     .window-status:empty { display: none; }
 
@@ -571,11 +579,18 @@ const displayMetrics = {
         display: block;
         font-size: 1.4rem;
         font-weight: 700;
-        background: linear-gradient(180deg, inherit, color-mix(in srgb, var(--accent) 60%, inherit));
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+        background: linear-gradient(
+                180deg,
+                var(--text),
+                color-mix(in srgb, var(--accent) 60%, var(--text))
+        );
         -webkit-background-clip: text;
         background-clip: text;
-        color: transparent;
+        -webkit-text-fill-color: transparent;
     }
+
 
     .label { font-size: 0.78rem; color: var(--muted); }
 

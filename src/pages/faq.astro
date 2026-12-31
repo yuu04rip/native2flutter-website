@@ -1,0 +1,95 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+---
+
+<MainLayout
+        title="FAQ — Native2Flutter"
+        description="Answers about Native2Flutter Community, Pro licensing, local analysis, privacy, and the version 1.0.0 release."
+>
+    <Navbar />
+    <main class="page">
+        <div class="container faq-page">
+            <header class="faq-hero">
+                <p class="eyebrow">HELP &amp; ANSWERS</p>
+                <h1>Frequently asked questions.</h1>
+                <p class="lead">Clear answers about plans, licensing, privacy, and getting started with Native2Flutter 1.0.0.</p>
+            </header>
+
+            <section class="faq-group" aria-labelledby="getting-started-title">
+                <h2 id="getting-started-title">Getting started</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Do I need a license key or account to use Community?</summary>
+                        <p>No. Community works immediately after installation, completely offline, with no license key or network connection required.</p>
+                    </details>
+                    <details>
+                        <summary>Can I buy Pro directly from the site or plugin today?</summary>
+                        <p>Not yet. Version 1.0.0 does not include a built-in payment system or automated online checkout. Pro is currently listed as Early Access / Coming Soon.</p>
+                    </details>
+                    <details>
+                        <summary>Is my Android or Flutter source code uploaded anywhere?</summary>
+                        <p>No. Analysis, previews, structural checks, and file operations run locally inside your IDE (or through the local Dart executable you configure). Version 1.0.0 sends no project code or license data to Native2Flutter servers.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="faq-group" aria-labelledby="plans-licensing-title">
+                <h2 id="plans-licensing-title">Plans &amp; licensing</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>What happens when my Pro license expires or I deactivate it?</summary>
+                        <p>You can deactivate Pro at any time from License / Account, which removes the stored token and clears local license check metadata. Pro features turn off, and Community stays available.</p>
+                    </details>
+                    <details>
+                        <summary>Can I activate a TEAM license in 1.0.0?</summary>
+                        <p>No. TEAM licenses are reserved for a future release and are rejected by version 1.0.0.</p>
+                    </details>
+                    <details>
+                        <summary>What about commercial terms, refunds, and seat limits?</summary>
+                        <p>Commercial terms—including final pricing, seat counts, renewals, and refund rules—will be published before automated commercial sales begin.</p>
+                    </details>
+                </div>
+            </section>
+
+            <aside class="faq-help">
+                <div>
+                    <p class="eyebrow">STILL HAVE A QUESTION?</p>
+                    <h2>We’re happy to help.</h2>
+                    <p>Get in touch about setup, licensing, or Early Access.</p>
+                </div>
+                <a class="faq-contact" href="mailto:delgiova04@gmail.com">Contact support <span aria-hidden="true">↗</span></a>
+            </aside>
+
+        </div>
+    </main>
+    <Footer />
+</MainLayout>
+
+<style>
+    .page { padding: 4rem 0 5rem; }
+    .faq-page { max-width: 900px; }
+    .faq-hero { max-width: 700px; margin-bottom: 3.5rem; }
+    .eyebrow { color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; margin: 0 0 0.55rem; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); letter-spacing: -0.035em; line-height: 1.1; margin: 0 0 0.85rem; }
+    .lead { color: var(--muted); font-size: 1.08rem; line-height: 1.65; margin: 0; }
+    .faq-group + .faq-group { margin-top: 2.5rem; }
+    .faq-group h2 { font-size: 1.25rem; letter-spacing: -0.02em; margin: 0 0 0.9rem; }
+    .faq-list { display: grid; gap: 0.7rem; }
+    details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 1rem 1.15rem; transition: border-color 160ms ease, background-color 160ms ease; }
+    details[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: color-mix(in srgb, var(--surface) 92%, var(--primary)); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--text); font-weight: 650; cursor: pointer; line-height: 1.45; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; flex: 0 0 auto; color: var(--accent); font-size: 1.2rem; font-weight: 500; }
+    details[open] summary::after { content: '−'; }
+    details p { color: var(--muted); line-height: 1.65; margin: 0.75rem 1.4rem 0 0; }
+    .faq-help { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(125deg, color-mix(in srgb, var(--primary) 11%, var(--surface)), var(--surface) 65%); }
+    .faq-help h2 { font-size: 1.3rem; margin: 0 0 0.25rem; }
+    .faq-help p:not(.eyebrow) { color: var(--muted); margin: 0; }
+    .faq-contact { display: inline-flex; align-items: center; gap: 0.55rem; flex: 0 0 auto; padding: 0.75rem 1rem; border-radius: 9px; color: #fff; background: var(--primary); font-size: 0.9rem; font-weight: 650; }
+    .faq-contact:hover { background: var(--primary-hover); }
+    @media (max-width: 620px) { .page { padding: 2.8rem 0 3.5rem; }.faq-hero { margin-bottom: 2.5rem; }.faq-help { align-items: flex-start; flex-direction: column; }.faq-contact { width: 100%; justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { details { transition: none; } }
+</style>

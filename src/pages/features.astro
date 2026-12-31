@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
+import PluginPreview from '../components/PluginPreview.astro';
 
 const features = [
     {
@@ -46,6 +47,7 @@ const features = [
                         <FeatureCard label={f.label} title={f.title} description={f.description} />
                 ))}
             </div>
+            <PluginPreview />
         </div>
         <CTA />
     </main>
