@@ -1,72 +1,43 @@
-# Native2Flutter Website
+# Native2Flutter — Official Website
 
-The official website for Native2Flutter, an IntelliJ plugin that helps developers inspect Android Kotlin projects and plan their migration to Flutter. The site covers the plugin's features, Community and Pro plans, workflow, documentation, release notes, privacy notice, and frequently asked questions.
+The official product website for **Native2Flutter**, an IntelliJ Platform plugin that helps developers analyze Android Kotlin projects, inspect migration challenges, and move to Flutter with more control.
 
-**Live site:** [yuu04rip.github.io/native2flutter-website](https://yuu04rip.github.io/native2flutter-website/)
+**[Visit the live site →](https://yuu04rip.github.io/native2flutter-website/)** · [Features](https://yuu04rip.github.io/native2flutter-website/features/) · [Pricing](https://yuu04rip.github.io/native2flutter-website/pricing/) · [Documentation](https://yuu04rip.github.io/native2flutter-website/documentation/) · [Changelog](https://yuu04rip.github.io/native2flutter-website/changelog/)
 
-## Pages
+---
 
-Astro generates the routes from `src/pages/`:
+## About this site
 
-- `/` — product overview
-- `/features/` — capabilities and plugin screenshot preview
-- `/how-it-works/` — migration workflow
-- `/pricing/` — plan comparison and licensing details
-- `/documentation/` — quick start, feature matrix, limitations, and troubleshooting
-- `/faq/` — frequently asked questions
-- `/changelog/` — release notes
-- `/privacy/` — website privacy notice
-- `/about/` — about Native2Flutter
+This website is the public hub for **Native2Flutter 1.0.0**. It presents the plugin with unedited captures from real IDE runs on `01-kotlin-baseline`, explains what works offline today versus what is gated to Pro, and collects the guides, release notes, and privacy information in one place.
 
-The deployed site uses the `/native2flutter-website` base path, configured in `astro.config.mjs`. Keep internal links and asset URLs compatible with this base path.
+## What you'll find
 
-## Requirements
+| Section | Description |
+| :--- | :--- |
+| [Home](https://yuu04rip.github.io/native2flutter-website/) | Product overview and introduction to the migration workflow |
+| [Features](https://yuu04rip.github.io/native2flutter-website/features/) | Capabilities overview and real IntelliJ IDEA screenshots (`Inside the IDE`) |
+| [How it works](https://yuu04rip.github.io/native2flutter-website/how-it-works/) | Step-by-step look at the review-first migration flow |
+| [Pricing](https://yuu04rip.github.io/native2flutter-website/pricing/) | Community vs Pro comparison, Early Access status, and licensing details |
+| [Documentation](https://yuu04rip.github.io/native2flutter-website/documentation/) | Quick start, feature matrix, known limitations, and troubleshooting |
+| [FAQ](https://yuu04rip.github.io/native2flutter-website/faq/) | Answers on offline use, plans, privacy, and workflow |
+| [Changelog](https://yuu04rip.github.io/native2flutter-website/changelog/) | Release notes for version 1.0.0 |
+| [Privacy](https://yuu04rip.github.io/native2flutter-website/privacy/) | Website privacy notice |
+| [About](https://yuu04rip.github.io/native2flutter-website/about/) | Background and focus of Native2Flutter |
 
-- Node.js `>=22.23.4` (see `package.json`)
-- npm
+## Version 1.0.0 at a glance
 
-## Development
+- **Community-first & offline:** project analysis, Dependency Intelligence, Migration Quality, Dashboard & Charts, single-class basic preview/diff, structural validation, and read-only inspection work locally with no account or license key.
+- **Pro capabilities (Early Access / Coming Soon):** adds batch diff and Dart code generation, full file writing with backups, advanced conflict handling, advanced validation, integrity manifest verification (`.n2f_manifest.json`), and local `dart analyze` integration. Automated online checkout is not live yet.
+- **Local licensing & honest limits:** Pro `N2F1` tokens are verified locally using the embedded Ed25519 public key (no manual JVM flags). Online license verification is not yet available in 1.0.0, so the first local check starts the 14-day offline grace period. Automatic Dart stubs for Assisted and Manual classes are planned for 1.1.0.
 
-Install dependencies from the repository root:
+## Official documentation & notices
 
-```sh
-npm install
-```
+The full plugin documentation and legal notices—User Guide, Changelog, Privacy Notice, EULA, License, and Third-Party Notices—are linked from the [Documentation](https://yuu04rip.github.io/native2flutter-website/documentation/) page and maintained in the [Native2Flutter repository](https://github.com/yuu04rip/Native2Flutter).
 
-Start the local development server in the background:
+## Contact
 
-```sh
-npm run astro -- dev --background
-```
+For setup help, questions, or Pro Early Access inquiries: [delgiova04@gmail.com](mailto:delgiova04@gmail.com).
 
-The site is served at `http://localhost:4321/native2flutter-website/`. Manage the background server with:
+---
 
-```sh
-npm run astro -- dev status
-npm run astro -- dev logs
-npm run astro -- dev stop
-```
-
-## Build and preview
-
-```sh
-npm run build
-npm run preview
-```
-
-The production site is generated in `dist/`; `npm run preview` serves that build locally.
-
-## Repository structure
-
-```text
-src/
-├── components/  Reusable page sections, navigation, and plugin preview
-├── layouts/     Shared page layout
-├── pages/       Astro routes
-└── styles/      Global styles and theme tokens
-public/          Static assets, including plugin screenshots
-```
-
-The website is built with Astro and uses no UI framework dependency. Official plugin documents, including the user guide, changelog, privacy notice, EULA, license, and third-party notices, are linked from the documentation page and hosted in the [Native2Flutter repository](https://github.com/yuu04rip/Native2Flutter).
-
-For Astro reference material, see the [Astro documentation](https://docs.astro.build).
+*Built with Astro and published on GitHub Pages.*
