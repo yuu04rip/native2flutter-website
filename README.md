@@ -32,7 +32,7 @@ This website is the public hub for **Native2Flutter 1.0.0**. It presents the plu
 
 ## Official documentation & notices
 
-The full plugin documentation and legal notices—User Guide, Changelog, Privacy Notice, EULA, License, and Third-Party Notices—are linked from the [Documentation](https://yuu04rip.github.io/native2flutter-website/documentation/) page and maintained in the [Native2Flutter repository](https://github.com/yuu04rip/Native2Flutter).
+The plugin source repository is private, and bundled documentation is included with the plugin. This site provides [Documentation](https://yuu04rip.github.io/native2flutter-website/documentation/) and [release notes](https://yuu04rip.github.io/native2flutter-website/changelog/). Legal notices are available as public website pages: [Privacy Policy](https://yuu04rip.github.io/native2flutter-website/plugin-privacy/), [EULA](https://yuu04rip.github.io/native2flutter-website/eula/), [License](https://yuu04rip.github.io/native2flutter-website/license/), and [Third-Party Notices](https://yuu04rip.github.io/native2flutter-website/third-party-notices/).
 
 ## Contact
 

@@ -34,16 +34,14 @@ const troubleshooting = [
 ];
 
 const sourceDocs = [
-    { label: 'README', file: 'README.md', description: 'Overview, requirements, installation, and build commands.' },
-    { label: 'User Guide', file: 'USER_GUIDE.md', description: 'Full workflow, feature matrix, licensing, limitations, and troubleshooting.' },
-    { label: 'Changelog', file: 'CHANGELOG.md', description: 'Release history and known limitations.' },
-    { label: 'Privacy Notice', file: 'PRIVACY.md', description: 'Plugin data handling and verification-service status.' },
-    { label: 'EULA', file: 'EULA.md', description: 'End-user terms for the software.' },
-    { label: 'Commercial License', file: 'LICENSE', description: 'Proprietary license grant and restrictions.' },
-    { label: 'Third-Party Notices', file: 'THIRD_PARTY_NOTICES', description: 'Runtime dependencies, host IDE notices, and other dependency licenses.' },
+    { label: 'README', href: `${base}/documentation/`, description: 'Overview, requirements, installation, and build commands.' },
+    { label: 'User Guide', href: `${base}/documentation/`, description: 'Full workflow, feature matrix, licensing, limitations, and troubleshooting.' },
+    { label: 'Changelog', href: `${base}/changelog/`, description: 'Release history and known limitations.' },
+    { label: 'Privacy Notice', href: `${base}/plugin-privacy/`, description: 'Plugin data handling and verification-service status.' },
+    { label: 'EULA', href: `${base}/eula/`, description: 'End-user terms for the software.' },
+    { label: 'Commercial License', href: `${base}/license/`, description: 'Proprietary license grant and restrictions.' },
+    { label: 'Third-Party Notices', href: `${base}/third-party-notices/`, description: 'Runtime dependencies, host IDE notices, and other dependency licenses.' },
 ];
-
-const sourceDocsUrl = 'https://github.com/yuu04rip/Native2Flutter/blob/master/';
 ---
 
 <MainLayout
@@ -198,10 +196,10 @@ const sourceDocsUrl = 'https://github.com/yuu04rip/Native2Flutter/blob/master/';
 
                 <section id="official-docs" class="doc-section">
                     <h2>Official documents</h2>
-                    <p>These release documents are maintained in the plugin repository:</p>
+                    <p>The plugin source repository is private. User guidance and release notes are available on this site; bundled documentation is included with the plugin.</p>
                     <ul>
                         {sourceDocs.map((doc) => (
-                            <li><a href={`${sourceDocsUrl}${doc.file}`} target="_blank" rel="noreferrer"><strong>{doc.label}</strong></a> — {doc.description}</li>
+                            <li><a href={doc.href}><strong>{doc.label}</strong></a> — {doc.description}</li>
                         ))}
                     </ul>
                 </section>

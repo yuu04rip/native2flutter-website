@@ -1,0 +1,71 @@
+---
+import MainLayout from './MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+    frontmatter: {
+        title: string;
+        description: string;
+    };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<MainLayout title={frontmatter.title} description={frontmatter.description}>
+    <Navbar />
+    <main class="legal-page">
+        <div class="container legal-content">
+            <slot />
+        </div>
+    </main>
+    <Footer />
+</MainLayout>
+
+<style>
+    .legal-page {
+        padding: 3.5rem 0 4.5rem;
+    }
+
+    .legal-content {
+        max-width: 780px;
+    }
+
+    .legal-content :global(h1) {
+        margin: 0 0 1.25rem;
+        color: var(--text);
+        font-size: clamp(2rem, 3.6vw, 2.8rem);
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+    }
+
+    .legal-content :global(h2) {
+        margin: 2rem 0 0.7rem;
+        color: var(--text);
+        font-size: 1.35rem;
+    }
+
+    .legal-content :global(p),
+    .legal-content :global(li) {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    .legal-content :global(ul) {
+        display: grid;
+        gap: 0.55rem;
+        margin: 0.75rem 0 1rem;
+        padding-left: 1.35rem;
+    }
+
+    .legal-content :global(a) {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+    }
+
+    .legal-content :global(code) {
+        color: var(--text);
+        overflow-wrap: anywhere;
+    }
+</style>
