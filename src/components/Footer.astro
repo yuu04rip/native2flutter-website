@@ -7,58 +7,181 @@ const year = new Date().getFullYear();
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a class="brand" href={`${base}/`}><span class="brand-mark" aria-hidden="true">N2F</span><span>Native2Flutter</span></a>
-                <p>Understand the work before you migrate.</p>
+                <a class="brand" href={`${base}/`}>
+                    <span class="brand-mark" aria-hidden="true">N2F</span>
+                    <span>Native2Flutter</span>
+                </a>
+                <p class="brand-tagline">Understand the work before you migrate.</p>
+                <p class="footer-note">
+                    Plugin source code is private. Bundled documentation is included with the plugin.
+                </p>
             </div>
+
             <nav class="footer-group" aria-label="Explore">
                 <h2>Explore</h2>
-                <a href={`${base}/features`}>Features</a>
-                <a href={`${base}/how-it-works`}>How it works</a>
-                <a href={`${base}/pricing`}>Pricing</a>
+                <a href={`${base}/features/`}>Features</a>
+                <a href={`${base}/how-it-works/`}>How it works</a>
+                <a href={`${base}/pricing/`}>Pricing</a>
             </nav>
+
             <nav class="footer-group" aria-label="Resources">
                 <h2>Resources</h2>
                 <a href={`${base}/documentation/`}>Documentation</a>
-                <a href={`${base}/faq`}>FAQ</a>
-                <p class="footer-note">The plugin source repository is private; bundled documentation is included with the plugin.</p>
+                <a href={`${base}/changelog/`}>Changelog</a>
+                <a href={`${base}/faq/`}>FAQ</a>
             </nav>
-            <nav class="footer-group" aria-label="Legal and contact">
+
+            <nav class="footer-group footer-group--legal" aria-label="Legal and contact">
                 <h2>Legal &amp; contact</h2>
-                <a href={`${base}/privacy`}>Website privacy</a>
-                <a href={`${base}/plugin-privacy/`}>Privacy Policy</a>
+                <a href={`${base}/plugin-privacy/`}>Plugin privacy</a>
+                <a href={`${base}/privacy/`}>Website privacy</a>
                 <a href={`${base}/eula/`}>EULA</a>
                 <a href={`${base}/license/`}>License</a>
                 <a href={`${base}/third-party-notices/`}>Third-Party Notices</a>
                 <a href="mailto:delgiova04@gmail.com">Contact</a>
             </nav>
         </div>
-        <div class="footer-bottom"><span>&copy; {year} Native2Flutter</span><span>Built for thoughtful migrations.</span></div>
+
+        <div class="footer-bottom">
+            <span>&copy; {year} Native2Flutter</span>
+            <span>Built for thoughtful migrations.</span>
+        </div>
     </div>
 </footer>
 
 <style>
     .footer {
         border-top: 1px solid var(--border);
-        padding: 2.5rem 0 1.25rem;
+        padding: 2.75rem 0 1.35rem;
         color: var(--muted);
         font-size: 0.9rem;
     }
 
-    .footer-grid { display: grid; grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); gap: 2rem; padding-bottom: 2rem; }
-    .footer-brand .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--text); font-weight: 700; }
-    .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 8px; color: #fff; background: linear-gradient(135deg, var(--primary), var(--accent)); font-size: 0.72rem; }
-    .footer-brand p { max-width: 230px; margin: 0.8rem 0 0; line-height: 1.55; }
-    .footer-group { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-    .footer-group h2 { margin: 0 0 0.25rem; color: var(--text); font-size: 0.82rem; letter-spacing: 0.02em; }
-    .footer-group a { font-size: 0.82rem; line-height: 1.4; }
-    .footer-note { margin: 0; font-size: 0.82rem; line-height: 1.4; }
-    .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.15rem; border-top: 1px solid var(--border); font-size: 0.78rem; }
-    .footer-group a:hover { color: var(--text); }
-    @media (max-width: 760px) {
-        .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
-        .footer-brand { grid-column: 1 / -1; }
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+        gap: 2rem 2.25rem;
+        padding-bottom: 2.25rem;
     }
+
+    .footer-brand .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--text);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 8px;
+        color: #fff;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        font-size: 0.72rem;
+    }
+
+    .brand-tagline {
+        max-width: 240px;
+        margin: 0.8rem 0 0;
+        font-size: 0.86rem;
+        line-height: 1.55;
+    }
+
+    .footer-note {
+        max-width: 260px;
+        margin: 0.65rem 0 0;
+        font-size: 0.78rem;
+        line-height: 1.5;
+        opacity: 0.85;
+    }
+
+    .footer-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+
+    .footer-group h2 {
+        margin: 0 0 0.25rem;
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .footer-group a {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.4;
+        text-decoration: none;
+        transition: color 0.15s ease;
+    }
+
+    .footer-group a:hover,
+    .footer-group a:focus-visible {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .footer-group a:focus-visible,
+    .footer-brand .brand:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding-top: 1.15rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.78rem;
+    }
+
+    @media (max-width: 760px) {
+        .footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem 1.25rem;
+        }
+
+        .footer-brand {
+            grid-column: 1 / -1;
+        }
+
+        .brand-tagline,
+        .footer-note {
+            max-width: 100%;
+        }
+
+        .footer-group--legal {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem 1.25rem;
+        }
+
+        .footer-group--legal h2 {
+            grid-column: 1 / -1;
+        }
+    }
+
     @media (max-width: 420px) {
-        .footer-bottom { flex-direction: column; gap: 0.35rem; }
+        .footer-group--legal {
+            grid-template-columns: 1fr;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.35rem;
+        }
     }
 </style>
